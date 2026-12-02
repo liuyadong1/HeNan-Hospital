@@ -1,0 +1,9 @@
+﻿node_modules
+dist
+.env
+.DS_Store
+*.local
+.vite
+
+# 报告 docx 不进入公开仓库（切私有部署时再放开）
+public/reports/
