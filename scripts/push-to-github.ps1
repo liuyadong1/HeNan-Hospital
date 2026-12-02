@@ -1,4 +1,4 @@
-# 初始化本地仓库并推送到 GitHub
+﻿# 初始化本地仓库并推送到 GitHub
 # 用法（在本目录右键「在 PowerSHell 中运行」或用命令）：
 #   powershell -ExecutionPolicy Bypass -File .\scripts\push-to-github.ps1 -RepoUrl https://github.com/你的用户名/仓库名.git
 #

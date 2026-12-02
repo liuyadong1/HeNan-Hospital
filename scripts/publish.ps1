@@ -1,4 +1,4 @@
-# 一键发布：把本地仓库推送到 GitHub
+﻿# 一键发布：把本地仓库推送到 GitHub
 # 用法： powershell -ExecutionPolicy Bypass -File .\scripts\publish.ps1
 #
 # 前置：1) 已在 GitHub 网页建好空仓库（不要勾 README/.gitignore/License）
