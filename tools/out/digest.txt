@@ -1,0 +1,29 @@
+河南医院能源托管 · 招投标日报 2026-12-02
+自动抓取新增：0 条　累计台账：12 条
+
+【新增】今日未命中（政府站点多为动态页/反爬，请用下方清单人工复核）
+
+【今日人工复核清单】
+  · 中国政府采购网 · 医院+能源托管
+    https://search.ccgp.gov.cn/bxsearch?searchtype=1&page_index=1&bidSort=0&pinMu=0&bidType=0&dbselect=bidx&kw=%E5%8C%BB%E9%99%A2%20%E8%83%BD%E6%BA%90%E6%89%98%E7%AE%A1
+  · 中国政府采购网 · 医院+合同能源管理
+    https://search.ccgp.gov.cn/bxsearch?searchtype=1&page_index=1&bidSort=0&pinMu=0&bidType=0&dbselect=bidx&kw=%E5%8C%BB%E9%99%A2%20%E5%90%88%E5%90%8C%E8%83%BD%E6%BA%90%E7%AE%A1%E7%90%86
+  · 河南省政府采购网
+    https://zfcg.henan.gov.cn/
+  · 河南省公共资源交易中心
+    https://hnsggzyjy.henan.gov.cn/
+  · 郑州市公共资源交易中心
+    https://zzggzy.zhengzhou.gov.cn/
+  · 中国招标投标公共服务平台
+    https://www.cebpubservice.com/
+
+【近期节点】
+  · 2026-11-19 [招标] 周口市第一人民医院能源费用托管服务项目招标公告 — 投标截止 2026-12-10
+  · 2024-01-22 [合同] 周口市中心医院能源费用托管型合同能源管理服务项目合同 — 履约中（2034-01到期）
+
+【抓取日志】
+中国政府采购网 · 医院 能源托管 → HTTP 200，解析 0 条
+中国政府采购网 · 医院 合同能源管理 → HTTP 200，解析 0 条
+中国政府采购网 · 医院 节能改造 → HTTP 200，解析 0 条
+Bing 检索 · 河南 医院 合同能源管理 中标 → HTTP 200，解析 0 条
+Bing 检索 · 河南 医院 能源托管 招标 → HTTP 200，解析 0 条

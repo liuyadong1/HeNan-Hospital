@@ -1,0 +1,68 @@
+name: 招投标每日监控
+
+on:
+  schedule:
+    # 每天 08:30（北京时间）运行。GitHub cron 用 UTC，0:30 UTC = 8:30 CST
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: tender-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 抓取招投标信息
+        run: node tools/tender_watch.mjs
+
+      - name: 提交更新
+        run: |
+          git config user.name "tender-bot"
+          git config user.email "tender-bot@users.noreply.github.com"
+          git add src/data/tenders.json
+          if git diff --staged --quiet; then
+            echo "今日无新增，跳过提交"
+          else
+            git commit -m "chore: 招投标日报 $(date -u +%F)"
+            git push
+          fi
+
+      - name: 构建站点
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile || pnpm install
+          pnpm build
+          rm -rf dist/reports
+
+      - name: 发布到 gh-pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          commit_message: "deploy: 招投标日报 $(date -u +%F)"
+
+      - name: 发送邮件日报
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_HOST }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          secure: ${{ secrets.SMTP_SECURE }}
+          username: ${{ secrets.SMTP_USER }}
+          password: ${{ secrets.SMTP_PASS }}
+          subject: 河南医院能源托管 · 招投标日报 ${{ github.run_number }}
+          to: ${{ secrets.MAIL_TO }}
+          from: 招投标监控 <${{ secrets.SMTP_USER }}>
+          html_body: file://tools/out/digest.html
+          convert_markdown: false

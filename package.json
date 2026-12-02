@@ -11,6 +11,7 @@
     "hash": "node scripts/hash.mjs"
   },
   "dependencies": {
+    "echarts": "^6.1.0",
     "vue": "^3.5.0",
     "vue-router": "^4.4.0"
   },

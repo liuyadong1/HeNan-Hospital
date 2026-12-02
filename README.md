@@ -2,21 +2,87 @@
 
 把 122 家医院的能源托管底稿变成一个可搜索、可筛选、可分享链接的内部查询站。
 
-- 技术栈：Vue 3 + Vite + TypeScript + vue-router（hash 模式），纯静态，无后端
-- 数据：`src/data/hospitals.json`（每院 1 条，约 40 字段）+ `meta.json`（汇总）
-- 部署：GitHub Pages（或 Cloudflare Pages / Netlify），支持访问码与报告下载码
+**线上地址**：<https://liuyadong1.github.io/HeNan-Hospital/>
+
+## 当前部署方式（2026-12-02 实际状态）
+
+| 项 | 说明 |
+|---|---|
+| 仓库 | `liuyadong1/HeNan-Hospital`（Public） |
+| 源码 | `main` 分支，30 个文件（源码 + 数据），**不含** `public/reports` 与 `.github/workflows` |
+| 构建产物 | `gh-pages` 分支（11 个文件），Pages 从此分支发布（Deploy from a branch → `gh-pages` / `/`） |
+| 报告 docx | 未上传（公开仓库下会把 122 份内部报告公开）；本地 `public/reports/` 保留 |
+| 自动部署 | 暂用「本地构建 + 推送 gh-pages」；`.github/workflows/deploy.yml` 已写好但未推送，因 Token 需 `workflow` 权限 |
+
+> 若之后想改成 GitHub Actions 自动构建，二选一：
+> ① 重新生成带 `repo` + `workflow` 权限的 Token，推送 `.github/workflows/deploy.yml`，并把 Pages 来源改为 GitHub Actions；
+> ② 在 GitHub 网页上手动新建 `.github/workflows/deploy.yml` 并粘贴文件内容（网页提交不需要额外权限）。
+
+## 更新数据
+
+```powershell
+# 改完 Excel → 重新导出 JSON → 复制到 src/data
+cd 工具
+python export_json.py
+Copy-Item ..\web\data\hospitals.json ..\henan-energy-map\src\data\hospitals.json -Force
+Copy-Item ..\web\data\meta.json      ..\henan-energy-map\src\data\meta.json -Force
+
+# 重新构建并发布（会提示输入 Token）
+powershell -ExecutionPolicy Bypass -File 工具\update_and_publish.ps1
+```
+
 
 ## 页面
 
 | 路由 | 页面 | 说明 |
 |---|---|---|
-| `/#/` | 总览 | 6 项 KPI、评级分布、托管结构、地市费用池 TOP10、重点标的 |
-| `/#/hospitals` | 医院库 | 搜索 + 地市/县区/等级/托管状态/评级筛选 + 排序 + 导出 CSV，筛选条件写入 URL |
-| `/#/hospital/:id` | 医院详情 | 基本情况、能源系统、已做改造、能源审计、托管现状、**可托管边界表**、评分、建议、来源，可下载 docx 报告 |
-| `/#/cities` | 地市概览 | 18 个地市卡片，点击下钻 |
-| `/#/pipeline` | 窗口雷达 | P0—P4 分层，按可介入时点排序 |
-| `/#/expiry` | 到期日历 | 已签约医院合同到期年份时间轴 |
+| `/#/` | 总览 | KPI、评级分布、托管结构、地市费用池 TOP10、重点标的 |
+| `/#/hospitals` | 医院库 | 搜索 + 5 维筛选 + 排序 + 导出 CSV，条件写入 URL |
+| `/#/map` | **地图** | 河南 18 地市分级着色（可开发池 / 能源费用 / 医院数可切换）+ 气泡大小=医院数，点击下钻 |
+| `/#/tenders` | **招投标** | 公告台账（招标/意向/中标/终止/合同），近 14 天高亮，支持关键词与地市筛选 |
+| `/#/hospital/:id` | 医院详情 | 11 章内容 + 可托管边界表 + 评分 |
+| `/#/cities` | 地市概览 | 18 张卡片，点击下钻 |
+| `/#/pipeline` | 窗口雷达 | P0—P4 分层 |
+| `/#/expiry` | 到期日历 | 合同到期年份 |
 | `/#/about` | 口径与说明 | 模型、评分、可信度、免责 |
+
+## 招投标监控（每日）
+
+```bash
+node tools/tender_watch.mjs          # 抓取 + 合并 + 生成日报
+node tools/tender_watch.mjs --dry    # 只看结果不写文件
+```
+
+- 输出：`src/data/tenders.json`、`tools/out/digest.html`、`tools/out/digest.txt`
+- 自动源：中国政府采购网搜索、Bing RSS。**政府站点多为动态页且有反爬，命中率不稳定**，脚本会如实记录日志。
+- 保底：日报固定附「人工复核清单」（6 个预填关键词的检索入口）+「近期开标/到期节点」，所以即使当日 0 命中，邮件仍有价值。
+
+### 每日自动运行 + 发邮件
+
+`.github/workflows/tender-watch.yml`：每天 08:30（北京时间）抓取 → 提交 `tenders.json` → 构建并发布 `gh-pages` → 发邮件。
+
+需要在仓库 `Settings → Secrets and variables → Actions` 配置：
+
+| Secret | 说明 |
+|---|---|
+| `SMTP_HOST` | 如 `smtp.qq.com`、`smtp.163.com` |
+| `SMTP_PORT` | `465`（SSL）或 `587`（STARTTLS） |
+| `SMTP_SECURE` | `true` / `false` |
+| `SMTP_USER` | 发件邮箱 |
+| `SMTP_PASS` | 邮箱**授权码**（非登录密码） |
+| `MAIL_TO` | 收件人，多个用逗号分隔 |
+
+> 该 workflow 文件含 `.github/workflows/`，推送它需要 Token 具备 `workflow` 权限；
+> 也可以在 GitHub 网页 `Add file → Create new file` 里粘贴内容创建，网页提交不受此限制。
+
+### 本机也能发（不依赖 Actions）
+
+```powershell
+powershell -ExecutionPolicy Bypass -File 工具\发日报.ps1
+```
+
+首次运行会生成 `工具\邮件配置.txt` 模板，填好 SMTP 与收件人后再运行一次即可。
+
 
 ## 本地运行
 

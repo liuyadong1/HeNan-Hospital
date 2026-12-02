@@ -34,6 +34,8 @@ async function tryUnlock() {
 const navs = [
   { to: '/', label: '总览' },
   { to: '/hospitals', label: '医院库' },
+  { to: '/map', label: '地图' },
+  { to: '/tenders', label: '招投标' },
   { to: '/cities', label: '地市概览' },
   { to: '/pipeline', label: '窗口雷达' },
   { to: '/expiry', label: '到期日历' },
