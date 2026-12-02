@@ -25,7 +25,6 @@ const prev = computed(() => HOSPITALS[idx.value - 1])
 const next = computed(() => HOSPITALS[idx.value + 1])
 
 /* 报告下载（访问码） */
-const HAS_REPORTS = (import.meta.env.VITE_HAS_REPORTS || '') === '1'
 const REPORT_HASH = (import.meta.env.VITE_REPORT_CODE_HASH || '').trim()
 const showCode = ref(false)
 const code = ref('')
@@ -71,7 +70,7 @@ async function confirmCode() {
         </div>
         <div style="display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap">
           <button class="btn ghost" @click="router.push('/hospitals')">返回医院库</button>
-          <button v-if="HAS_REPORTS" class="btn" @click="openReport">下载评估报告</button>
+          <button class="btn" @click="openReport">下载评估报告</button>
         </div>
       </div>
     </div>

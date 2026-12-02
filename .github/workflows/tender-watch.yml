@@ -22,6 +22,7 @@ jobs:
       SMTP_USER: ${{ secrets.SMTP_USER }}
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
+      VITE_HAS_REPORTS: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -47,7 +48,7 @@ jobs:
       - name: 发送邮件日报
         run: |
           if [ -z "$SMTP_HOST" ]; then
-            echo "未配置 SMTP_HOST，跳过发信（如需开启，请在仓库 Settings → Secrets and variables → Actions 添加 6 个 secret）"
+            echo "未配置 SMTP_HOST，跳过发信（需在 Settings → Secrets and variables → Actions 添加 6 个 secret）"
             exit 0
           fi
           cat > /tmp/mail.conf <<EOF
@@ -64,7 +65,6 @@ jobs:
           corepack enable
           pnpm install --frozen-lockfile || pnpm install
           pnpm build
-          rm -rf dist/reports
 
       - name: 发布到 gh-pages
         uses: peaceiris/actions-gh-pages@v3
