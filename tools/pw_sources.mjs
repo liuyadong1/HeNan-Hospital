@@ -124,21 +124,31 @@ export async function runPlaywright() {
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {})
       await page.waitForTimeout(2500)
       const input = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
-      if (input) {
-        await input.fill('合同能源管理')
-        await input.press('Enter')
-        await page.waitForTimeout(4500)
+      const HENAN_KW = ['合同能源管理', '能源托管', '能源费用托管', '节能改造']
+      const linkSet = new Map()
+      for (const kw of HENAN_KW) {
+        try {
+          if (input) {
+            await input.fill(kw)
+            await input.press('Enter')
+          } else {
+            await page.goto('https://zfcg.henan.gov.cn/henan/search?keyword=' + encodeURIComponent(kw), { waitUntil: 'commit', timeout: 45000 })
+          }
+          await page.waitForTimeout(4000)
+          const links = await page.$$eval('a', as => as.map(a => ({
+            title: (a.innerText || '').trim(),
+            href: a.href,
+            row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
+          })).filter(x => x.title.length >= 10))
+          rec.rows = (rec.rows || 0) + links.length
+          for (const l of links) {
+            if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
+            if (!linkSet.has(l.href)) linkSet.set(l.href, l)
+          }
+          rec.kw = (rec.kw ? rec.kw + '/' : '') + kw
+        } catch (e) { rec.err = (rec.err || '') + ` [${kw}] ` + e.message.slice(0, 60) }
       }
-      const links = await page.$$eval('a', as => as.map(a => ({
-        title: (a.innerText || '').trim(),
-        href: a.href,
-        row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
-      })).filter(x => x.title.length >= 10))
-      rec.rows = links.length
-      for (const l of links) {
-        if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
-        candidates.push(l)
-      }
+      candidates.push(...linkSet.values())
     } catch (e) { rec.err = e.message.slice(0, 160) }
     await page.close()
 
@@ -157,7 +167,9 @@ export async function runPlaywright() {
         const body = (await dp.innerText('body').catch(() => '')).replace(/\s+/g, ' ')
         rec.detail++
         date = date || normDate(body)
-        const bm = body.match(/采购人[：:]\s*([\u4e00-\u9fa5A-Za-z0-9]{4,30})/)
+        const bm = body.match(/采购人(?:名称)?[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
+          body.match(/采购单位[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
+          body.match(/([\u4e00-\u9fa5]{2,12}(?:医院|卫生院|医疗中心|妇幼保健院))/)
         if (bm) buyer = bm[1]
         region = regionOf(c.title + ' ' + body.slice(0, 400))
         await dp.close()
