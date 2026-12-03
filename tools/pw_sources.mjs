@@ -184,6 +184,74 @@ export async function runPlaywright() {
     debug.targets.push(rec)
   }
 
+  // ---------- 源 3：各地市公共资源交易中心（XHR 拦截，专治 SPA） ----------
+  const PORTALS = [
+    ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/'],
+    ['河南省公共资源交易中心', 'https://hnsggzyjy.henan.gov.cn/'],
+    ['信阳市公共资源交易中心', 'http://ggzyjy.xinyang.gov.cn/'],
+    ['安阳市公共资源交易中心', 'http://ggzy.anyang.gov.cn/'],
+    ['南阳市公共资源交易中心', 'http://ggzyjy.nanyang.gov.cn/'],
+    ['商丘市公共资源交易中心', 'http://ggzy.shangqiu.gov.cn/'],
+    ['周口市公共资源交易中心', 'http://ggzy.zhoukou.gov.cn/']
+  ]
+
+  for (const [pname, purl] of PORTALS) {
+    const page = await ctx.newPage()
+    const rec = { target: 'portal', name: pname, status: '', jsonHits: 0, kept: 0, err: '' }
+    const payloads = []
+    page.on('response', async resp => {
+      try {
+        const ct = resp.headers()['content-type'] || ''
+        if (!/json/i.test(ct)) return
+        const len = Number(resp.headers()['content-length'] || 0)
+        if (len > 800000) return
+        const txt = await resp.text()
+        if (txt.length > 800000) return
+        if (/(医院|卫生院|妇幼保健)/.test(txt) && /(托管|合同能源管理|能源费用|节能改造|能源审计|综合能源)/.test(txt)) payloads.push(txt)
+      } catch {}
+    })
+    try {
+      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 40000 })
+      rec.status = r ? r.status() : 'no-response'
+      await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
+      await page.waitForTimeout(2000)
+      const inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"], input[placeholder*="关键字"]')
+      if (inp) {
+        await inp.fill('合同能源管理')
+        await inp.press('Enter').catch(() => {})
+        await page.waitForTimeout(4000)
+      }
+      rec.jsonHits = payloads.length
+
+      // 从 JSON 里抽取候选公告（启发式：同时含医院与能源关键词的对象）
+      const picked = []
+      const seenTitle = new Set()
+      const walk = obj => {
+        if (!obj || typeof obj !== 'object') return
+        if (Array.isArray(obj)) { obj.forEach(walk); return }
+        const vals = Object.values(obj).filter(v => typeof v === 'string')
+        const joined = vals.join(' ')
+        if (MUST_HOSPITAL.test(joined) && MUST_ENERGY.test(joined)) {
+          const title = vals.filter(v => v.length >= 10 && v.length <= 120)
+            .sort((a, b) => b.length - a.length)[0] || ''
+          const link = vals.find(v => /^https?:\/\//.test(v)) ||
+            vals.find(v => /^\//.test(v)) || ''
+          const date = (joined.match(/20\d{2}[-/]\d{1,2}[-/]\d{1,2}/) || [''])[0]
+          if (title && link && !seenTitle.has(title)) {
+            seenTitle.add(title)
+            picked.push({ title, link: /^https?:/.test(link) ? link : new URL(link, purl).href, date, region: regionOf(joined), buyer: '' })
+          }
+        }
+        for (const v of Object.values(obj)) if (v && typeof v === 'object') walk(v)
+      }
+      for (const p of payloads) { try { walk(JSON.parse(p)) } catch {} }
+      rec.kept = picked.length
+      picked.slice(0, 6).forEach(x => debug.items.push({ ...x, source: pname + '（浏览器/XHR）' }))
+    } catch (e) { rec.err = e.message.slice(0, 120) }
+    debug.targets.push(rec)
+    await page.close()
+  }
+
   await browser.close()
 
   const seen = new Set()
