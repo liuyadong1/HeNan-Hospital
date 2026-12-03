@@ -144,15 +144,14 @@ async function main() {
         const key = it.title.replace(/\s/g, '')
         if (seenUrl.has(it.href) || seenTitle.has(key)) continue
         seenUrl.add(it.href); seenTitle.add(key)
-        const m = (it.date || '').match(/20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}/)
-        const d = m ? toDate(m[0].replace(/[年月/.]/g, '-').replace(/-$/, '')) : toDate('')
+        const date = /^20\d{2}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : toDate('')
         found.push({
           id: 'auto-' + hash(it.href),
-          date: d,
+          date,
           type: inferType(it.title),
           title: it.title,
-          buyer: inferBuyer(it.title),
-          region: inferRegion(it.title),
+          buyer: it.buyer || inferBuyer(it.title),
+          region: it.region || inferRegion(it.title),
           county: '',
           budget: '—',
           term: '—',
