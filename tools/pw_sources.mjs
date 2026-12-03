@@ -222,10 +222,10 @@ export async function runPlaywright() {
       } catch {}
     })
     try {
-      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 20000 })
+      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 45000 })
       rec.status = r ? r.status() : 'no-response'
-      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
-      await page.waitForTimeout(1200)
+      await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {})
+      await page.waitForTimeout(1500)
       const inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"], input[placeholder*="关键字"]')
       if (inp) {
         await inp.fill('合同能源管理').catch(() => {})
@@ -255,20 +255,36 @@ export async function runPlaywright() {
       }
       for (const p of payloads) { try { walk(JSON.parse(p)) } catch {} }
       rec.kept = picked.length
-      // 页面上也可能是服务端渲染的静态列表，补充 DOM 抽取
+      // 若首页没有结果，尝试点进「政府采购 / 交易信息」类列表页再抓一层
       if (!picked.length) {
-        const links = await page.$$eval('a', as => as.map(a => ({
-          title: (a.innerText || '').trim(), href: a.href,
-          row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
-        })).filter(x => x.title.length >= 10)).catch(() => [])
-        for (const l of links) {
-          if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
-          if (seenTitle.has(l.title)) continue
-          seenTitle.add(l.title)
-          picked.push({ title: l.title, link: l.href, date: normDate(l.row), region: regionOf(l.title + ' ' + l.row), buyer: '' })
+        const navLinks = await page.$$eval('a', as => as.map(a => ({
+          title: (a.innerText || '').trim(), href: a.href
+        })).filter(x => /政府采购|交易信息|招标公告|中标公告|采购公告|交易公告/.test(x.title) && x.href.startsWith('http')))
+          .catch(() => [])
+        const seenNav = new Set()
+        for (const nl of navLinks.slice(0, 1)) {
+          if (seenNav.has(nl.href)) continue
+          seenNav.add(nl.href)
+          try {
+            await page.goto(nl.href, { waitUntil: 'commit', timeout: 35000 })
+            await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+            await page.waitForTimeout(1500)
+            const links = await page.$$eval('a', as => as.map(a => ({
+              title: (a.innerText || '').trim(), href: a.href,
+              row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
+            })).filter(x => x.title.length >= 10)).catch(() => [])
+            rec.rows = (rec.rows || 0) + links.length
+            for (const l of links) {
+              if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
+              if (seenTitle.has(l.title)) continue
+              seenTitle.add(l.title)
+              picked.push({ title: l.title, link: l.href, date: normDate(l.row), region: regionOf(l.title + ' ' + l.row), buyer: '' })
+            }
+          } catch {}
         }
         rec.kept = picked.length
       }
+
       picked.slice(0, 6).forEach(x => debug.items.push({ ...x, source: pname + '（浏览器）' }))
     } catch (e) { rec.err = e.message.slice(0, 100) }
     await page.close()
