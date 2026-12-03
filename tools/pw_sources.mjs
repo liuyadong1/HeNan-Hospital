@@ -123,17 +123,21 @@ export async function runPlaywright() {
       rec.status = resp ? resp.status() : 'no-response'
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {})
       await page.waitForTimeout(2500)
-      const input = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
       const HENAN_KW = ['合同能源管理', '能源托管', '能源费用托管', '节能改造']
       const linkSet = new Map()
       for (const kw of HENAN_KW) {
         try {
-          if (input) {
-            await input.fill(kw)
-            await input.press('Enter')
-          } else {
-            await page.goto('https://zfcg.henan.gov.cn/henan/search?keyword=' + encodeURIComponent(kw), { waitUntil: 'commit', timeout: 45000 })
+          // 每次重新获取输入框（搜索后页面会重渲染，旧句柄会失效）
+          let inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
+          if (!inp) {
+            await page.goto('https://zfcg.henan.gov.cn/', { waitUntil: 'commit', timeout: 60000 })
+            await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
+            await page.waitForTimeout(2000)
+            inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
           }
+          if (!inp) throw new Error('未找到搜索框')
+          await inp.fill(kw)
+          await inp.press('Enter')
           await page.waitForTimeout(4000)
           const links = await page.$$eval('a', as => as.map(a => ({
             title: (a.innerText || '').trim(),
