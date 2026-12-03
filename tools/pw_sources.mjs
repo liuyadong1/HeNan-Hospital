@@ -185,14 +185,11 @@ export async function runPlaywright() {
   }
 
   // ---------- 源 3：各地市公共资源交易中心（XHR 拦截，专治 SPA） ----------
+  // 说明：河南各地市交易中心域名不统一，以下为实测可解析的少数站点；
+  // 多数站点 DNS 解析失败或拒绝连接，适配器保留以便后续按正确域名增补。
   const PORTALS = [
-    ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/'],
     ['河南省公共资源交易中心', 'https://hnsggzyjy.henan.gov.cn/'],
-    ['信阳市公共资源交易中心', 'http://ggzyjy.xinyang.gov.cn/'],
-    ['安阳市公共资源交易中心', 'http://ggzy.anyang.gov.cn/'],
-    ['南阳市公共资源交易中心', 'http://ggzyjy.nanyang.gov.cn/'],
-    ['商丘市公共资源交易中心', 'http://ggzy.shangqiu.gov.cn/'],
-    ['周口市公共资源交易中心', 'http://ggzy.zhoukou.gov.cn/']
+    ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/']
   ]
 
   for (const [pname, purl] of PORTALS) {
@@ -211,10 +208,10 @@ export async function runPlaywright() {
       } catch {}
     })
     try {
-      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 40000 })
+      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 25000 })
       rec.status = r ? r.status() : 'no-response'
-      await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
-      await page.waitForTimeout(2000)
+      await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {})
+      await page.waitForTimeout(1500)
       const inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"], input[placeholder*="关键字"]')
       if (inp) {
         await inp.fill('合同能源管理')
