@@ -184,15 +184,29 @@ export async function runPlaywright() {
     debug.targets.push(rec)
   }
 
-  // ---------- 源 3：各地市公共资源交易中心（XHR 拦截，专治 SPA） ----------
-  // 说明：河南各地市交易中心域名不统一，以下为实测可解析的少数站点；
-  // 多数站点 DNS 解析失败或拒绝连接，适配器保留以便后续按正确域名增补。
+  // ---------- 源 3：18 个地市公共资源交易中心（XHR 拦截，专治 SPA） ----------
   const PORTALS = [
-    ['河南省公共资源交易中心', 'https://hnsggzyjy.henan.gov.cn/'],
-    ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/']
+    ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/'],
+    ['洛阳市公共资源交易中心', 'https://lyggzyjy.ly.gov.cn/'],
+    ['开封市公共资源交易中心', 'https://www.kfsggzyjyw.cn/'],
+    ['新乡市公共资源交易中心', 'https://ggzy.xinxiang.gov.cn/'],
+    ['焦作市公共资源交易中心', 'https://ggzy.jiaozuo.gov.cn/'],
+    ['安阳市公共资源交易中心', 'https://ggzy.anyang.gov.cn/ayggzy/'],
+    ['濮阳市公共资源交易中心', 'https://www.pysggzy.cn/'],
+    ['鹤壁市公共资源交易中心', 'https://ggzy.hebi.gov.cn/'],
+    ['许昌市公共资源交易中心', 'https://ggzy.xuchang.gov.cn/'],
+    ['漯河市公共资源交易中心', 'https://ggzy.luohe.gov.cn/'],
+    ['三门峡市公共资源交易中心', 'http://gzjy.smx.gov.cn/xwzx/moreinfo.html'],
+    ['南阳市公共资源交易中心', 'https://ggzyjy.nanyang.gov.cn/'],
+    ['商丘市公共资源交易中心', 'https://ggzyjy.shangqiu.gov.cn/'],
+    ['信阳市公共资源交易中心', 'https://ggzyjy.xinyang.gov.cn/'],
+    ['周口市公共资源交易中心', 'http://jyzx.zhoukou.gov.cn/'],
+    ['驻马店市公共资源交易中心', 'https://ggzy.zhumadian.gov.cn/TPFront/'],
+    ['平顶山市公共资源交易中心', 'http://ggzy.pds.gov.cn/'],
+    ['济源市公共资源交易中心', 'https://ggzyjy.jiyuan.gov.cn/']
   ]
 
-  for (const [pname, purl] of PORTALS) {
+  async function scanPortal(pname, purl) {
     const page = await ctx.newPage()
     const rec = { target: 'portal', name: pname, status: '', jsonHits: 0, kept: 0, err: '' }
     const payloads = []
@@ -208,19 +222,18 @@ export async function runPlaywright() {
       } catch {}
     })
     try {
-      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 25000 })
+      const r = await page.goto(purl, { waitUntil: 'commit', timeout: 20000 })
       rec.status = r ? r.status() : 'no-response'
-      await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {})
-      await page.waitForTimeout(1500)
+      await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => {})
+      await page.waitForTimeout(1200)
       const inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"], input[placeholder*="关键字"]')
       if (inp) {
-        await inp.fill('合同能源管理')
+        await inp.fill('合同能源管理').catch(() => {})
         await inp.press('Enter').catch(() => {})
-        await page.waitForTimeout(4000)
+        await page.waitForTimeout(3500)
       }
       rec.jsonHits = payloads.length
 
-      // 从 JSON 里抽取候选公告（启发式：同时含医院与能源关键词的对象）
       const picked = []
       const seenTitle = new Set()
       const walk = obj => {
@@ -231,8 +244,7 @@ export async function runPlaywright() {
         if (MUST_HOSPITAL.test(joined) && MUST_ENERGY.test(joined)) {
           const title = vals.filter(v => v.length >= 10 && v.length <= 120)
             .sort((a, b) => b.length - a.length)[0] || ''
-          const link = vals.find(v => /^https?:\/\//.test(v)) ||
-            vals.find(v => /^\//.test(v)) || ''
+          const link = vals.find(v => /^https?:\/\//.test(v)) || vals.find(v => /^\//.test(v)) || ''
           const date = (joined.match(/20\d{2}[-/]\d{1,2}[-/]\d{1,2}/) || [''])[0]
           if (title && link && !seenTitle.has(title)) {
             seenTitle.add(title)
@@ -243,11 +255,37 @@ export async function runPlaywright() {
       }
       for (const p of payloads) { try { walk(JSON.parse(p)) } catch {} }
       rec.kept = picked.length
-      picked.slice(0, 6).forEach(x => debug.items.push({ ...x, source: pname + '（浏览器/XHR）' }))
-    } catch (e) { rec.err = e.message.slice(0, 120) }
-    debug.targets.push(rec)
+      // 页面上也可能是服务端渲染的静态列表，补充 DOM 抽取
+      if (!picked.length) {
+        const links = await page.$$eval('a', as => as.map(a => ({
+          title: (a.innerText || '').trim(), href: a.href,
+          row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
+        })).filter(x => x.title.length >= 10)).catch(() => [])
+        for (const l of links) {
+          if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
+          if (seenTitle.has(l.title)) continue
+          seenTitle.add(l.title)
+          picked.push({ title: l.title, link: l.href, date: normDate(l.row), region: regionOf(l.title + ' ' + l.row), buyer: '' })
+        }
+        rec.kept = picked.length
+      }
+      picked.slice(0, 6).forEach(x => debug.items.push({ ...x, source: pname + '（浏览器）' }))
+    } catch (e) { rec.err = e.message.slice(0, 100) }
     await page.close()
+    return rec
   }
+
+  // 并发 4 个，控制总时长
+  const queue = [...PORTALS]
+  const workers = Array.from({ length: 4 }, async () => {
+    while (queue.length) {
+      const [n, u] = queue.shift()
+      const rec = await scanPortal(n, u)
+      debug.targets.push(rec)
+      console.log(`  [portal] ${n} → ${rec.status || '-'} json=${rec.jsonHits} kept=${rec.kept} ${rec.err ? '| ' + rec.err.slice(0, 50) : ''}`)
+    }
+  })
+  await Promise.all(workers)
 
   await browser.close()
 
