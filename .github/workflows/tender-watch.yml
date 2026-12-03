@@ -2,8 +2,9 @@ name: 招投标每日监控
 
 on:
   schedule:
-    # 每天 08:30（北京时间）。GitHub cron 用 UTC：0:30 UTC = 8:30 CST
+    # 每天两次（北京时间 08:30、14:30），站点偶发超时/封 IP，双时段提高命中率
     - cron: '30 0 * * *'
+    - cron: '30 6 * * *'
   workflow_dispatch:
 
 permissions:

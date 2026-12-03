@@ -70,6 +70,12 @@ export async function runPlaywright() {
       await page.waitForTimeout(2000)
       rec.title = await page.title()
       rec.htmlLen = (await page.content()).length
+      if (/频繁访问|访问过于频繁/.test(rec.title)) {
+        rec.blocked = true
+        debug.targets.push(rec)
+        await page.close()
+        break
+      }
       let rows = []
       for (const sel of ['ul.vT-srch-result-list-bid > li', '.vT-srch-result-list li', 'ul.vT-srch-result-list-bid li']) {
         rows = await page.$$eval(sel, lis => lis.map(li => {
@@ -103,8 +109,19 @@ export async function runPlaywright() {
     const rec = { target: 'henan-zfcg', query: '站内搜索 合同能源管理', status: '', rows: 0, kept: 0, err: '', detail: 0 }
     const candidates = []
     try {
-      const resp = await page.goto('https://zfcg.henan.gov.cn/', { waitUntil: 'domcontentloaded', timeout: 45000 })
+      let resp = null
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          resp = await page.goto('https://zfcg.henan.gov.cn/', { waitUntil: 'commit', timeout: 60000 })
+          break
+        } catch (e) {
+          rec.attempt = attempt
+          if (attempt === 3) throw e
+          await page.waitForTimeout(3000)
+        }
+      }
       rec.status = resp ? resp.status() : 'no-response'
+      await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {})
       await page.waitForTimeout(2500)
       const input = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
       if (input) {
