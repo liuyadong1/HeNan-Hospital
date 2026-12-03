@@ -131,6 +131,43 @@ async function main() {
   const runLog = []
   const found = []
 
+  // Playwright 源（USE_PLAYWRIGHT=1 时启用；不可用则自动跳过）
+  if (process.env.USE_PLAYWRIGHT === '1') {
+    try {
+      const { runPlaywright } = await import('./pw_sources.mjs')
+      const { items, debug } = await runPlaywright()
+      ;(debug.targets || []).forEach(t => {
+        runLog.push(`浏览器 · ${t.target} ${t.query || ''} → HTTP ${t.status || '-'}，解析 ${t.rows || 0} 条，命中 ${t.kept || 0}${t.err ? '｜错误：' + t.err : ''}`)
+      })
+      if (debug.error) runLog.push('浏览器 · ' + debug.error)
+      for (const it of items) {
+        const key = it.title.replace(/\s/g, '')
+        if (seenUrl.has(it.href) || seenTitle.has(key)) continue
+        seenUrl.add(it.href); seenTitle.add(key)
+        const m = (it.date || '').match(/20\d{2}[-/.年]\d{1,2}[-/.月]\d{1,2}/)
+        const d = m ? toDate(m[0].replace(/[年月/.]/g, '-').replace(/-$/, '')) : toDate('')
+        found.push({
+          id: 'auto-' + hash(it.href),
+          date: d,
+          type: inferType(it.title),
+          title: it.title,
+          buyer: inferBuyer(it.title),
+          region: inferRegion(it.title),
+          county: '',
+          budget: '—',
+          term: '—',
+          source: it.source,
+          url: it.href,
+          tags: ['自动抓取', '待复核'],
+          status: '待人工复核',
+          note: ''
+        })
+      }
+    } catch (e) {
+      runLog.push('浏览器源异常：' + e.message)
+    }
+  }
+
   for (const [name, fn] of [['中国政府采购网', srcCcgp], ['Bing 检索', srcBing]]) {
     try {
       const res = await fn()

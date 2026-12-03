@@ -2,7 +2,7 @@ name: 招投标每日监控
 
 on:
   schedule:
-    # 每天 08:30（北京时间）运行。GitHub cron 用 UTC：0:30 UTC = 8:30 CST
+    # 每天 08:30（北京时间）。GitHub cron 用 UTC：0:30 UTC = 8:30 CST
     - cron: '30 0 * * *'
   workflow_dispatch:
 
@@ -23,6 +23,7 @@ jobs:
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
       VITE_HAS_REPORTS: '1'
+      USE_PLAYWRIGHT: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -30,8 +31,26 @@ jobs:
         with:
           node-version: 20
 
+      - name: 安装依赖
+        run: npm install --no-package-lock --no-audit --no-fund
+
+      - name: 安装无头浏览器（Chromium）
+        run: |
+          npm install --no-save playwright@1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+        continue-on-error: true
+
       - name: 抓取招投标信息
         run: node tools/tender_watch.mjs
+
+      - name: 上传抓取调试信息
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pw-debug
+          path: tools/out/pw-debug.json
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: 提交台账更新
         run: |
@@ -48,7 +67,7 @@ jobs:
       - name: 发送邮件日报
         run: |
           if [ -z "$SMTP_HOST" ]; then
-            echo "未配置 SMTP_HOST，跳过发信（需在 Settings → Secrets and variables → Actions 添加 6 个 secret）"
+            echo "未配置 SMTP_HOST，跳过发信"
             exit 0
           fi
           cat > /tmp/mail.conf <<EOF
@@ -61,10 +80,7 @@ jobs:
           node tools/send_mail.js /tmp/mail.conf "河南医院能源托管 · 招投标日报 $(date -u -d '+8 hour' +%F)" tools/out/digest.html tools/out/digest.txt
 
       - name: 构建站点
-        run: |
-          npm install --no-package-lock --no-audit --no-fund
-          npm run build
-          ls -la dist | head -20
+        run: npm run build
 
       - name: 发布到 gh-pages
         uses: peaceiris/actions-gh-pages@v3
