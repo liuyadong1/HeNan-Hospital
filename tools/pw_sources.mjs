@@ -332,15 +332,19 @@ export async function runPlaywright() {
   })
   await Promise.all(workers)
 
-  // ---------- 源 3b：南阳市公共资源交易平台（JSON 全文检索接口，最完整） ----------
-  {
+  // ---------- 源 3b：使用 inteligentsearch 接口的地市平台（南阳、许昌） ----------
+  const SEARCH_APIS = [
+    { name: '南阳市公共资源交易中心', region: '南阳市', home: 'https://ggzyjy.nanyang.gov.cn/jyxx/transactiontop.html', api: 'https://ggzyjy.nanyang.gov.cn/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew', urlBase: 'https://ggzyjy.nanyang.gov.cn/jyxx' },
+    { name: '许昌市公共资源交易中心', region: '许昌市', home: 'https://ggzy.xuchang.gov.cn/', api: 'https://ggzy.xuchang.gov.cn/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew', urlBase: 'https://ggzy.xuchang.gov.cn/jyxx' }
+  ]
+  for (const site of SEARCH_APIS) {
     const page = await ctx.newPage()
-    const rec = { target: 'nanyang-api', name: '南阳市公共资源交易中心', status: '', rows: 0, kept: 0, err: '' }
+    const rec = { target: 'search-api', name: site.name, status: '', rows: 0, kept: 0, err: '' }
     try {
-      await page.goto('https://ggzyjy.nanyang.gov.cn/jyxx/transactiontop.html', { waitUntil: 'commit', timeout: 35000 })
+      await page.goto(site.home, { waitUntil: 'commit', timeout: 35000 })
       await page.waitForTimeout(1800)
       rec.status = '200'
-      const API = 'https://ggzyjy.nanyang.gov.cn/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew'
+      const API = site.api
       const mkBody = (wd, pn) => ({
         token: '', pn, rn: 100, sdt: '', edt: '', wd, inc_wd: '', exc_wd: '',
         fields: 'title;categorynum', cnum: '001', sort: '{"webdate":0}', ssort: 'title', cl: 500, terminal: '',
@@ -373,7 +377,7 @@ export async function runPlaywright() {
             const d = (r.webdate || '').slice(0, 10)
             const dd = d.replace(/-/g, '')
             const url = cat && uuid
-              ? `https://ggzyjy.nanyang.gov.cn/jyxx/${cat.slice(0, 6)}/${cat}/${dd}/${uuid}.html`
+              ? `${site.urlBase}/${cat.slice(0, 6)}/${cat}/${dd}/${uuid}.html`
               : (r.linkurl || '')
             const content = (r.content || '').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ')
             let buyer = ''
@@ -381,8 +385,8 @@ export async function runPlaywright() {
               content.match(/(?:招标单位|采购人|采购单位|建设单位)[：:]\s*([^\s，,。代]{4,30})/)
             if (bm) buyer = bm[1].replace(/[（(]盖章[)）]/g, '').trim()
             debug.items.push({
-              href: url, title, date: d, buyer: bm ? bm[1] : '', region: '南阳市',
-              source: '南阳市公共资源交易中心（接口）'
+              href: url, title, date: d, buyer, region: site.region,
+              source: site.name + '（接口）'
             })
             rec.kept++
           }
@@ -392,7 +396,7 @@ export async function runPlaywright() {
       }
     } catch (e) { rec.err = e.message.slice(0, 100) }
     debug.targets.push(rec)
-    console.log(`  [nanyang-api] rows=${rec.rows} kept=${rec.kept} ${rec.err || ''}`)
+    console.log(`  [search-api] ${site.region} rows=${rec.rows} kept=${rec.kept} ${rec.err || ''}`)
     await page.close()
   }
 
