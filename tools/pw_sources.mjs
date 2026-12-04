@@ -54,7 +54,13 @@ export async function runPlaywright() {
   try { ({ chromium } = await import('playwright')) } catch (e) {
     return { items: [], debug: { error: 'playwright 不可用：' + e.message } }
   }
-  const browser = await chromium.launch({ headless: true, args: ['--no-sandbox', '--disable-dev-shm-usage'] })
+  // 本地用已安装的 Edge（免下载浏览器）；云端留空用内置 Chromium
+  const channel = (process.env.PLAYWRIGHT_CHANNEL || '').trim()
+  const browser = await chromium.launch({
+    headless: true,
+    ...(channel ? { channel } : {}),
+    args: ['--no-sandbox', '--disable-dev-shm-usage']
+  })
   const ctx = await browser.newContext({
     userAgent: UA, locale: 'zh-CN', timezoneId: 'Asia/Shanghai',
     viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true
@@ -278,7 +284,7 @@ export async function runPlaywright() {
               if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
               if (seenTitle.has(l.title)) continue
               seenTitle.add(l.title)
-              picked.push({ title: l.title, link: l.href, date: normDate(l.row), region: regionOf(l.title + ' ' + l.row), buyer: '' })
+              picked.push({ title: l.title.replace(/<[^>]+>/g, '').trim(), link: l.href, date: normDate(l.row), region: regionOf(l.title + ' ' + l.row), buyer: '' })
             }
           } catch {}
         }

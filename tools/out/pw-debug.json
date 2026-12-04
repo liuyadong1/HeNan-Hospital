@@ -1,0 +1,261 @@
+{
+  "targets": [
+    {
+      "target": "ccgp",
+      "query": "医院 能源托管",
+      "status": 500,
+      "rows": 0,
+      "kept": 0,
+      "err": "",
+      "title": "",
+      "htmlLen": 60,
+      "snippet": "Internal Server Error"
+    },
+    {
+      "target": "ccgp",
+      "query": "医院 合同能源管理",
+      "status": 500,
+      "rows": 0,
+      "kept": 0,
+      "err": "",
+      "title": "",
+      "htmlLen": 60,
+      "snippet": "Internal Server Error"
+    },
+    {
+      "target": "ccgp",
+      "query": "医院 能源费用托管",
+      "status": 500,
+      "rows": 0,
+      "kept": 0,
+      "err": "",
+      "title": "",
+      "htmlLen": 60,
+      "snippet": "Internal Server Error"
+    },
+    {
+      "target": "ccgp",
+      "query": "医院 节能改造",
+      "status": 500,
+      "rows": 0,
+      "kept": 0,
+      "err": "",
+      "title": "",
+      "htmlLen": 60,
+      "snippet": "Internal Server Error"
+    },
+    {
+      "target": "henan-zfcg",
+      "query": "站内搜索 合同能源管理",
+      "status": 200,
+      "rows": 68,
+      "kept": 4,
+      "err": "",
+      "detail": 4,
+      "kw": "合同能源管理/能源托管/能源费用托管/节能改造"
+    },
+    {
+      "target": "portal",
+      "name": "郑州市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 17
+    },
+    {
+      "target": "portal",
+      "name": "洛阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
+    },
+    {
+      "target": "portal",
+      "name": "新乡市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 28
+    },
+    {
+      "target": "portal",
+      "name": "焦作市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 4
+    },
+    {
+      "target": "portal",
+      "name": "安阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 13
+    },
+    {
+      "target": "portal",
+      "name": "濮阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 192
+    },
+    {
+      "target": "portal",
+      "name": "开封市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 72
+    },
+    {
+      "target": "portal",
+      "name": "许昌市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 15
+    },
+    {
+      "target": "portal",
+      "name": "漯河市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 1,
+      "kept": 7,
+      "err": ""
+    },
+    {
+      "target": "portal",
+      "name": "三门峡市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 78
+    },
+    {
+      "target": "portal",
+      "name": "鹤壁市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 14
+    },
+    {
+      "target": "portal",
+      "name": "南阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 11
+    },
+    {
+      "target": "portal",
+      "name": "商丘市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 190
+    },
+    {
+      "target": "portal",
+      "name": "驻马店市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 38
+    },
+    {
+      "target": "portal",
+      "name": "周口市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
+    },
+    {
+      "target": "portal",
+      "name": "信阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 57
+    },
+    {
+      "target": "portal",
+      "name": "济源市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 72
+    },
+    {
+      "target": "portal",
+      "name": "平顶山市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 58
+    }
+  ],
+  "items": [
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2053271&channelCode=D541401",
+      "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目",
+      "date": "2026-12-01",
+      "buyer": "潢川县人民医院",
+      "region": "信阳市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2037826&channelCode=D540202",
+      "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目-中标公告",
+      "date": "2026-10-30",
+      "buyer": "潢川县人民医院",
+      "region": "信阳市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2026316&channelCode=D540201",
+      "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目-公开招标公告",
+      "date": "2026-10-09",
+      "buyer": "潢川县人民医院",
+      "region": "信阳市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1993566&channelCode=D540207",
+      "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目2026年7至9月政府采购意向",
+      "date": "2026-07-29",
+      "buyer": "潢川县人民医院",
+      "region": "信阳市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "title": "漯河市第三人民医院（漯河市妇幼保健院）<b style='color:#3688D2'>合同能源管理</b>服务项目中标公告",
+      "link": "https://ggzy.luohe.gov.cn/front/bidcontent/9005002003/f0793dc7fd264f36859384bcd15f0d97",
+      "date": "2025-05-30",
+      "region": "漯河市",
+      "buyer": "",
+      "source": "漯河市公共资源交易中心（浏览器）"
+    }
+  ]
+}

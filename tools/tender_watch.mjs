@@ -140,7 +140,9 @@ async function main() {
         runLog.push(`浏览器 · ${t.target} ${t.query || ''} → HTTP ${t.status || '-'}，解析 ${t.rows || 0} 条，命中 ${t.kept || 0}${t.err ? '｜错误：' + t.err : ''}`)
       })
       if (debug.error) runLog.push('浏览器 · ' + debug.error)
-      for (const it of items) {
+      for (const raw of items) {
+        const it = { ...raw, href: raw.href || raw.link, title: (raw.title || '').replace(/<[^>]+>/g, '').trim() }
+        if (!it.href || !it.title) continue
         const key = it.title.replace(/\s/g, '')
         if (seenUrl.has(it.href) || seenTitle.has(key)) continue
         seenUrl.add(it.href); seenTitle.add(key)
@@ -163,7 +165,7 @@ async function main() {
         })
       }
     } catch (e) {
-      runLog.push('浏览器源异常：' + e.message)
+      runLog.push('浏览器源异常：' + (e.stack || e.message))
     }
   }
 
