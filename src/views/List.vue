@@ -2,6 +2,19 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { HOSPITALS, META, CITY_ORDER, GRADE_LABEL, fmt, stClass } from '../data'
+import tendersRaw from '../data/tenders.json'
+
+/* 每家医院命中的招投标记录数（严格全名匹配，与详情页口径一致） */
+const normName = (s: string) => String(s || '').replace(/[（）()\s·、，,。.]/g, '')
+const TENDER_TEXTS = (tendersRaw as any[]).map(t => normName((t.title || '') + ' ' + (t.buyer || '')))
+const TENDER_COUNT = new Map<number, number>()
+for (const x of HOSPITALS as any[]) {
+  const key = normName(x.name)
+  if (key.length < 4) continue
+  const n = TENDER_TEXTS.filter(s => s.includes(key)).length
+  if (n) TENDER_COUNT.set(x.id, n)
+}
+const tenderCount = (h: any) => TENDER_COUNT.get(h.id) || 0
 
 const route = useRoute()
 const router = useRouter()

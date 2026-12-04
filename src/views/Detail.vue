@@ -49,7 +49,7 @@ const REPORT_HASH = (import.meta.env.VITE_REPORT_CODE_HASH || '').trim()
 const showCode = ref(false)
 const code = ref('')
 const codeErr = ref('')
-const reportUrl = computed(() => `${import.meta.env.BASE_URL}reports/${props.id}.docx`)
+const reportUrl = computed(() => `${import.meta.env.BASE_URL}reports/${String(props.id).padStart(3, '0')}.docx`)
 
 async function sha256(s: string) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))
