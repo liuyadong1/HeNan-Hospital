@@ -137,7 +137,12 @@ function exportCsv() {
           <tr v-for="(h, i) in rows" :key="h.id" @click="open(h.id)">
             <td class="num muted">{{ i + 1 }}</td>
             <td>
-              <div class="hname">{{ h.name }}</div>
+              <div class="hname">
+                {{ h.name }}
+                <span v-if="tenderCount(h) " class="badge" style="background:#E6EFFA;color:#24548F" title="已抓到招投标记录">
+                  招标 {{ tenderCount(h) }}
+                </span>
+              </div>
               <div class="hsub">{{ h.alias || (h.kind + '医院') }}{{ h.nature === '民营' ? ' · 民营' : '' }}</div>
             </td>
             <td class="m-hide">{{ h.city }}<span class="hsub"> / {{ h.county }}</span></td>

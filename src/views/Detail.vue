@@ -2,10 +2,30 @@
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { byId, HOSPITALS, GRADE_LABEL, PIPE_LABEL, fmt, stClass } from '../data'
+import tendersRaw from '../data/tenders.json'
+
+interface Tender { id: string; date: string; type: string; title: string; buyer: string; region: string; county: string; url: string; note: string }
+const TENDERS = tendersRaw as Tender[]
 
 const props = defineProps<{ id: string }>()
 const router = useRouter()
 const h = computed(() => byId(Number(props.id)))
+
+/* 招投标记录：严格全名匹配（避免「人民医院」这类泛名误配） */
+const myTenders = computed(() => {
+  if (!h.value) return [] as Tender[]
+  const key = (h.value.name || '').replace(/[（）()\s·、，,。.]/g, '')
+  if (key.length < 4) return []
+  return TENDERS
+    .filter(t => {
+      const s = (t.title + ' ' + (t.buyer || '')).replace(/[（）()\s·、，,。.]/g, '')
+      return s.includes(key)
+    })
+    .sort((a, b) => b.date.localeCompare(a.date))
+})
+const hasWin = computed(() => myTenders.value.some(t => t.type === '中标' || t.type === '合同'))
+const hasStop = computed(() => myTenders.value.some(t => t.type === '终止' || /暂停|终止/.test(t.title)))
+const typeCls = (t: string) => t === '招标' ? 'bid' : t === '中标' || t === '合同' ? 'win' : t === '终止' ? 'stop' : 'plan'
 
 const dims = computed(() => {
   if (!h.value) return []
@@ -97,6 +117,32 @@ async function confirmCode() {
         <div>{{ h.conf }}</div>
         <div class="k">窗口分层</div>
         <div>{{ PIPE_LABEL[h.pipeline] }}</div>
+      </div>
+    </div>
+
+    <div class="card" v-if="myTenders.length">
+      <div class="sect" style="margin-top:0">
+        招投标与合同记录
+        <span class="badge" style="margin-left:6px">{{ myTenders.length }} 条</span>
+        <span v-if="hasWin" class="st win" style="margin-left:6px">已查到中标/合同</span>
+        <span v-if="hasStop" class="st stop" style="margin-left:6px">有终止/暂停</span>
+      </div>
+      <div class="hsub" style="margin-bottom:8px">
+        来自河南省政府采购网等公开渠道自动抓取，与本院档案名称严格匹配；点击可查看原始公告。
+      </div>
+      <table>
+        <thead><tr><th style="width:96px">日期</th><th style="width:76px">类型</th><th>公告标题</th><th style="width:110px">采购人</th></tr></thead>
+        <tbody>
+          <tr v-for="t in myTenders" :key="t.id">
+            <td class="small">{{ t.date }}</td>
+            <td><span class="st" :class="typeCls(t.type)">{{ t.type }}</span></td>
+            <td><a :href="t.url" target="_blank" rel="noopener">{{ t.title }}</a></td>
+            <td class="small">{{ t.buyer || '—' }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="hsub" style="margin-top:8px" v-if="hasWin">
+        提示：出现中标/合同记录通常意味着该院已进入托管执行期，评估时应核对在位单位与到期时间。
       </div>
     </div>
 
