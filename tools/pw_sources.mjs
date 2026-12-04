@@ -132,62 +132,81 @@ export async function runPlaywright() {
       const HENAN_KW = [
         '医院 合同能源管理', '医院 能源托管', '医院 能源费用托管', '医院 节能改造',
         '医院 能源审计', '医院 综合能源', '医院 地源热泵', '医院 锅炉改造',
-        '卫生院 节能', '妇幼保健院 能源'
+        '医院 能源站', '医院 空调节能', '医院 供冷', '医院 节能服务',
+        '卫生院 节能', '妇幼保健院 能源', '医院 能源管理', '医院 绿色低碳'
       ]
       const linkSet = new Map()
+      let searchTpl = null // 形如 /henan/search?ctk=xxx&q=__Q__
+      const collect = async kw => {
+        const links = await page.$$eval('a', as => as.map(a => ({
+          title: (a.innerText || '').trim(),
+          href: a.href,
+          row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
+        })).filter(x => x.title.length >= 10))
+        rec.rows = (rec.rows || 0) + links.length
+        for (const l of links) {
+          if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
+          if (!linkSet.has(l.href)) linkSet.set(l.href, l)
+        }
+        rec.kw = (rec.kw ? rec.kw + '/' : '') + kw
+      }
+
       for (const kw of HENAN_KW) {
         try {
-          // 每次重新获取输入框（搜索后页面会重渲染，旧句柄会失效）
-          let inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
-          if (!inp) {
-            await page.goto('https://zfcg.henan.gov.cn/', { waitUntil: 'commit', timeout: 60000 })
-            await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
-            await page.waitForTimeout(2000)
-            inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
+          if (searchTpl) {
+            // 复用首次搜索得到的 URL 模板，只换 q（比反复操作输入框稳定）
+            const u = searchTpl.replace('__Q__', encodeURIComponent(kw))
+            await page.goto(u, { waitUntil: 'commit', timeout: 45000 })
+            await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {})
+            await page.waitForTimeout(1800)
+          } else {
+            let inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
+            if (!inp) {
+              await page.goto('https://zfcg.henan.gov.cn/', { waitUntil: 'commit', timeout: 60000 })
+              await page.waitForLoadState('networkidle', { timeout: 15000 }).catch(() => {})
+              await page.waitForTimeout(2000)
+              inp = await page.$('input[type=search], input[placeholder*="搜索"], input[placeholder*="请输入"]')
+            }
+            if (!inp) throw new Error('未找到搜索框')
+            await inp.fill(kw)
+            await inp.press('Enter')
+            await page.waitForTimeout(4000)
+            const u = page.url()
+            if (/\/henan\/search\?/.test(u)) searchTpl = u.replace(/([?&]q=)[^&]*/, '$1__Q__')
           }
-          if (!inp) throw new Error('未找到搜索框')
-          await inp.fill(kw)
-          await inp.press('Enter')
-          await page.waitForTimeout(4000)
-          const links = await page.$$eval('a', as => as.map(a => ({
-            title: (a.innerText || '').trim(),
-            href: a.href,
-            row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
-          })).filter(x => x.title.length >= 10))
-          rec.rows = (rec.rows || 0) + links.length
-          for (const l of links) {
-            if (!MUST_HOSPITAL.test(l.title) || !MUST_ENERGY.test(l.title)) continue
-            if (!linkSet.has(l.href)) linkSet.set(l.href, l)
-          }
-          rec.kw = (rec.kw ? rec.kw + '/' : '') + kw
+          await collect(kw)
         } catch (e) { rec.err = (rec.err || '') + ` [${kw}] ` + e.message.slice(0, 60) }
       }
       candidates.push(...linkSet.values())
     } catch (e) { rec.err = e.message.slice(0, 160) }
     await page.close()
 
-    // 逐条打开详情页，取真实发布日期 / 采购人 / 地区
+    // 结果行里已带「发布时间：YYYY-MM-DD」则直接用；缺失时才打开详情页
     const seen = new Set()
-    for (const c of candidates.slice(0, 16)) {
+    for (const c of candidates.slice(0, 24)) {
       if (seen.has(c.href)) continue
       seen.add(c.href)
       let date = normDate(c.row)
       let buyer = ''
-      let region = regionOf(c.title)
-      try {
-        const dp = await ctx.newPage()
-        await dp.goto(c.href, { waitUntil: 'domcontentloaded', timeout: 30000 })
-        await dp.waitForTimeout(800)
-        const body = (await dp.innerText('body').catch(() => '')).replace(/\s+/g, ' ')
-        rec.detail++
-        date = date || normDate(body)
-        const bm = body.match(/采购人(?:名称)?[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
-          body.match(/采购单位[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
-          body.match(/([\u4e00-\u9fa5]{2,12}(?:医院|卫生院|医疗中心|妇幼保健院))/)
-        if (bm) buyer = bm[1]
-        region = regionOf(c.title + ' ' + body.slice(0, 400))
-        await dp.close()
-      } catch {}
+      let region = regionOf(c.title + ' ' + (c.row || ''))
+      const bm0 = (c.row || '').match(/发布机构[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/)
+      if (bm0) buyer = bm0[1]
+      if (!date) {
+        try {
+          const dp = await ctx.newPage()
+          await dp.goto(c.href, { waitUntil: 'domcontentloaded', timeout: 25000 })
+          await dp.waitForTimeout(600)
+          const body = (await dp.innerText('body').catch(() => '')).replace(/\s+/g, ' ')
+          rec.detail++
+          date = normDate(body)
+          const bm = body.match(/采购人(?:名称)?[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
+            body.match(/采购单位[：:]\s*([\u4e00-\u9fa5A-Za-z0-9（）()]{4,30})/) ||
+            body.match(/([\u4e00-\u9fa5]{2,12}(?:医院|卫生院|医疗中心|妇幼保健院))/)
+          if (bm) buyer = bm[1]
+          region = regionOf(c.title + ' ' + body.slice(0, 400))
+          await dp.close()
+        } catch {}
+      }
       debug.items.push({ href: c.href, title: c.title, date, buyer, region, source: '河南省政府采购网（浏览器）' })
       rec.kept++
     }
