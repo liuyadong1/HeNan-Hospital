@@ -137,7 +137,7 @@ async function main() {
       const { runPlaywright } = await import('./pw_sources.mjs')
       const { items, debug } = await runPlaywright()
       ;(debug.targets || []).forEach(t => {
-        runLog.push(`浏览器 · ${t.target} ${t.query || ''} → HTTP ${t.status || '-'}，解析 ${t.rows || 0} 条，命中 ${t.kept || 0}${t.err ? '｜错误：' + t.err : ''}`)
+        runLog.push(`浏览器 · ${t.name || t.target} ${t.query || ''} → HTTP ${t.status || '-'}，解析 ${t.rows || 0} 条，命中 ${t.kept || 0}${t.err ? '｜错误：' + t.err : ''}`)
       })
       if (debug.error) runLog.push('浏览器 · ' + debug.error)
       for (const raw of items) {

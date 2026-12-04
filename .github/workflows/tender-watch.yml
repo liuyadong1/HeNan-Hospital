@@ -2,8 +2,7 @@ name: 招投标每日监控
 
 on:
   schedule:
-    # 每天两次（北京时间 08:30、14:30），站点偶发超时/封 IP，双时段提高命中率
-    - cron: '30 0 * * *'
+    # 仅保留 14:30（北京时间）一次作为备份：早上 08:20 由本机抓取后触发 workflow_dispatch
     - cron: '30 6 * * *'
   workflow_dispatch:
 

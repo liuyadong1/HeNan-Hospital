@@ -163,6 +163,15 @@
     },
     {
       "target": "portal",
+      "name": "驻马店市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 39
+    },
+    {
+      "target": "portal",
       "name": "商丘市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -172,21 +181,21 @@
     },
     {
       "target": "portal",
-      "name": "驻马店市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 38
-    },
-    {
-      "target": "portal",
       "name": "周口市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 12
+    },
+    {
+      "target": "portal",
+      "name": "平顶山市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 58
     },
     {
       "target": "portal",
@@ -205,15 +214,6 @@
       "kept": 0,
       "err": "",
       "rows": 72
-    },
-    {
-      "target": "portal",
-      "name": "平顶山市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 58
     }
   ],
   "items": [
