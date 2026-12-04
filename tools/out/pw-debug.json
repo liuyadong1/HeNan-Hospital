@@ -56,21 +56,21 @@
     },
     {
       "target": "portal",
-      "name": "洛阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 12
-    },
-    {
-      "target": "portal",
       "name": "郑州市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 17
+    },
+    {
+      "target": "portal",
+      "name": "洛阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
     },
     {
       "target": "portal",
@@ -128,20 +128,20 @@
     },
     {
       "target": "portal",
-      "name": "漯河市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 1,
-      "kept": 7,
-      "err": ""
-    },
-    {
-      "target": "portal",
       "name": "鹤壁市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 14
+    },
+    {
+      "target": "portal",
+      "name": "漯河市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 1,
+      "kept": 7,
+      "err": ""
     },
     {
       "target": "portal",
@@ -195,7 +195,7 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 0
+      "rows": 38
     },
     {
       "target": "portal",
@@ -214,6 +214,22 @@
       "kept": 0,
       "err": "",
       "rows": 72
+    },
+    {
+      "target": "nanyang-api",
+      "name": "南阳市公共资源交易中心",
+      "status": "200",
+      "rows": 406,
+      "kept": 5,
+      "err": ""
+    },
+    {
+      "target": "shangqiu-api",
+      "name": "商丘市公共资源交易中心",
+      "status": "200",
+      "rows": 65,
+      "kept": 0,
+      "err": ""
     },
     {
       "target": "sitelist",
@@ -326,7 +342,7 @@
       "title": "卢氏县人民医院能源托管服务项目2025年10至12月政府采购意向",
       "date": "2025-10-30",
       "buyer": "卢氏县人民医院",
-      "region": "河南省",
+      "region": "三门峡市",
       "source": "河南省政府采购网（浏览器）"
     },
     {
@@ -358,7 +374,7 @@
       "title": "沈丘县人民医院能源托管服务管理项目",
       "date": "2024-08-30",
       "buyer": "沈丘县人民医院",
-      "region": "河南省",
+      "region": "周口市",
       "source": "河南省政府采购网（浏览器）"
     },
     {
@@ -440,6 +456,46 @@
       "region": "漯河市",
       "buyer": "",
       "source": "漯河市公共资源交易中心（浏览器）"
+    },
+    {
+      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001005/20260205/c857106b-c7c6-403e-88a1-4033aff15978.html",
+      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第一标段定标结果公示",
+      "date": "2026-02-05",
+      "buyer": "河南淯赐新能源有限公司",
+      "region": "南阳市",
+      "source": "南阳市公共资源交易中心（接口）"
+    },
+    {
+      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001005/20260205/da92551e-f9ba-4473-8506-b97df80fd151.html",
+      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第二标段定标结果公示",
+      "date": "2026-02-05",
+      "buyer": "河南淯赐新能源有限公司",
+      "region": "南阳市",
+      "source": "南阳市公共资源交易中心（接口）"
+    },
+    {
+      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001004/20260130/40502c5b-01bf-4b56-9409-5958c6915e40.html",
+      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第二标段定标候选人公示",
+      "date": "2026-01-30",
+      "buyer": "",
+      "region": "南阳市",
+      "source": "南阳市公共资源交易中心（接口）"
+    },
+    {
+      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001004/20260130/369770a9-db85-4fd7-97c0-facebf415979.html",
+      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第一标段定标候选人公示",
+      "date": "2026-01-30",
+      "buyer": "",
+      "region": "南阳市",
+      "source": "南阳市公共资源交易中心（接口）"
+    },
+    {
+      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001002/20260106/0bc4ef4a-28ed-4e1e-acb5-111239db1ffb.html",
+      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目招标公告",
+      "date": "2026-01-06",
+      "buyer": "",
+      "region": "南阳市",
+      "source": "南阳市公共资源交易中心（接口）"
     }
   ]
 }

@@ -1,31 +1,7 @@
 河南医院能源托管 · 招投标日报 2026-12-04
-自动抓取新增：12 条　累计台账：36 条
+自动抓取新增：0 条　累计台账：41 条
 
-【新增】
-  · [招标] 周口市第一人民医院能源托管服务管理项目-公开招标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=2047026&channelCode=H770601
-  · [采购意向] 卢氏县人民医院能源托管服务项目2025年10至12月政府采购意向
-    https://zfcg.henan.gov.cn/henan/content?infoId=1870494&channelCode=H730207
-  · [终止] 济源市中医院能源托管服务项目暂停公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1706088&channelCode=H790603
-  · [招标] 济源市中医院能源托管服务项目公开招标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1702065&channelCode=H790601
-  · [其他] 沈丘县人民医院能源托管服务管理项目
-    https://zfcg.henan.gov.cn/henan/content?infoId=1651392&channelCode=H771401
-  · [采购意向] 济源市中医院能源托管服务项目2024年9至10月政府采购意向
-    https://zfcg.henan.gov.cn/henan/content?infoId=1638481&channelCode=H790607
-  · [中标] 沈丘县人民医院能源托管服务管理项目-中标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1633485&channelCode=H770602
-  · [招标] 沈丘县人民医院能源托管服务管理项目-公开招标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1619700&channelCode=H770601
-  · [其他] 周口市中医院能源费用托管服务项目-更正公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=2049046&channelCode=H770603
-  · [招标] 周口市中医院能源费用托管服务项目-公开招标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=2042443&channelCode=H770601
-  · [中标] 周口市中心医院能源费用托管型合同能源管理服务项目-中标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1525302&channelCode=H770602
-  · [招标] 周口市中心医院能源费用托管型合同能源管理服务项目-公开招标公告
-    https://zfcg.henan.gov.cn/henan/content?infoId=1511601&channelCode=H770601
+【新增】今日未命中（政府站点多为动态页/反爬，请用下方清单人工复核）
 
 【今日人工复核清单】
   · 中国政府采购网 · 医院+能源托管
@@ -51,24 +27,26 @@
 浏览器 · ccgp 医院 能源费用托管 → HTTP 500，解析 0 条，命中 0
 浏览器 · ccgp 医院 节能改造 → HTTP 500，解析 0 条，命中 0
 浏览器 · henan-zfcg 站内搜索 合同能源管理 → HTTP 200，解析 101 条，命中 24
-浏览器 · 洛阳市公共资源交易中心  → HTTP 200，解析 12 条，命中 0
 浏览器 · 郑州市公共资源交易中心  → HTTP 200，解析 17 条，命中 0
+浏览器 · 洛阳市公共资源交易中心  → HTTP 200，解析 12 条，命中 0
 浏览器 · 新乡市公共资源交易中心  → HTTP 200，解析 28 条，命中 0
 浏览器 · 焦作市公共资源交易中心  → HTTP 200，解析 4 条，命中 0
 浏览器 · 安阳市公共资源交易中心  → HTTP 200，解析 13 条，命中 0
 浏览器 · 濮阳市公共资源交易中心  → HTTP 200，解析 192 条，命中 0
 浏览器 · 开封市公共资源交易中心  → HTTP 200，解析 72 条，命中 0
 浏览器 · 许昌市公共资源交易中心  → HTTP 200，解析 15 条，命中 0
-浏览器 · 漯河市公共资源交易中心  → HTTP 200，解析 0 条，命中 7
 浏览器 · 鹤壁市公共资源交易中心  → HTTP 200，解析 14 条，命中 0
+浏览器 · 漯河市公共资源交易中心  → HTTP 200，解析 0 条，命中 7
 浏览器 · 三门峡市公共资源交易中心  → HTTP 200，解析 78 条，命中 0
 浏览器 · 南阳市公共资源交易中心  → HTTP 200，解析 11 条，命中 0
 浏览器 · 商丘市公共资源交易中心  → HTTP 200，解析 190 条，命中 0
 浏览器 · 信阳市公共资源交易中心  → HTTP 200，解析 57 条，命中 0
 浏览器 · 周口市公共资源交易中心  → HTTP 200，解析 12 条，命中 0
-浏览器 · 驻马店市公共资源交易中心  → HTTP 200，解析 0 条，命中 0
+浏览器 · 驻马店市公共资源交易中心  → HTTP 200，解析 38 条，命中 0
 浏览器 · 平顶山市公共资源交易中心  → HTTP 200，解析 58 条，命中 0
 浏览器 · 济源市公共资源交易中心  → HTTP 200，解析 72 条，命中 0
+浏览器 · 南阳市公共资源交易中心  → HTTP 200，解析 406 条，命中 5
+浏览器 · 商丘市公共资源交易中心  → HTTP 200，解析 65 条，命中 0
 浏览器 · 郑州市公共资源交易中心  → HTTP -，解析 51 条，命中 0
 浏览器 · 洛阳市公共资源交易中心  → HTTP -，解析 12 条，命中 0
 浏览器 · 周口市公共资源交易中心  → HTTP -，解析 14 条，命中 0
