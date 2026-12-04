@@ -129,7 +129,11 @@ export async function runPlaywright() {
       rec.status = resp ? resp.status() : 'no-response'
       await page.waitForLoadState('networkidle', { timeout: 20000 }).catch(() => {})
       await page.waitForTimeout(2500)
-      const HENAN_KW = ['合同能源管理', '能源托管', '能源费用托管', '节能改造']
+      const HENAN_KW = [
+        '医院 合同能源管理', '医院 能源托管', '医院 能源费用托管', '医院 节能改造',
+        '医院 能源审计', '医院 综合能源', '医院 地源热泵', '医院 锅炉改造',
+        '卫生院 节能', '妇幼保健院 能源'
+      ]
       const linkSet = new Map()
       for (const kw of HENAN_KW) {
         try {
@@ -164,7 +168,7 @@ export async function runPlaywright() {
 
     // 逐条打开详情页，取真实发布日期 / 采购人 / 地区
     const seen = new Set()
-    for (const c of candidates.slice(0, 10)) {
+    for (const c of candidates.slice(0, 16)) {
       if (seen.has(c.href)) continue
       seen.add(c.href)
       let date = normDate(c.row)

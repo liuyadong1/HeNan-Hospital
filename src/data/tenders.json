@@ -60,26 +60,6 @@
     "note": "含直燃机燃气费、运营人工与设备运维；周口市本级最后一个未锁定的全���源托管标"
   },
   {
-    "id": "auto-jrkqru",
-    "date": "2026-10-30",
-    "type": "中标",
-    "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目-中标公告",
-    "buyer": "潢川县人民医院",
-    "region": "信阳市",
-    "county": "潢川县",
-    "budget": "—",
-    "term": "—",
-    "source": "河南省政府采购网（浏览器）",
-    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2037826&channelCode=D540202",
-    "tags": [
-      "自动抓取",
-      "待复核",
-      "已核对"
-    ],
-    "status": "待人工复核",
-    "note": ""
-  },
-  {
     "id": "hc-2026-1030-1",
     "date": "2026-10-30",
     "type": "中标",
@@ -103,7 +83,7 @@
     "id": "auto-hi1t4h",
     "date": "2026-10-09",
     "type": "招标",
-    "title": "潢川县人民医院���源热泵（岩土储能）合同能源管理服务项目-公开招标公告",
+    "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目-公开招标公告",
     "buyer": "潢川县人民医院",
     "region": "信阳市",
     "county": "",
@@ -255,6 +235,63 @@
     "note": ""
   },
   {
+    "id": "auto-s9g2t6",
+    "date": "2025-05-15",
+    "type": "其他",
+    "title": "漯河市第六人民医院合同能源管理服务项目",
+    "buyer": "漯河市第六人民医院",
+    "region": "漯河市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1778243&channelCode=H721401",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-lcibxr",
+    "date": "2025-05-08",
+    "type": "中标",
+    "title": "漯河市中医院合同能源管理服务项目-中标公告",
+    "buyer": "漯河市中医院",
+    "region": "漯河市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1774369&channelCode=H720202",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-80skr6",
+    "date": "2025-04-17",
+    "type": "招标",
+    "title": "漯河市中医院合同能源管理服务项目-公开招标公告",
+    "buyer": "漯河市中医院",
+    "region": "漯河市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1764843&channelCode=H720201",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "jy-2024-1231-1",
     "date": "2024-12-31",
     "type": "终止",
@@ -275,6 +312,63 @@
     "note": "决策已通过、预算已落实，重启概率高"
   },
   {
+    "id": "auto-xx78xb",
+    "date": "2024-12-03",
+    "type": "中标",
+    "title": "漯河市第六人民医院合同能源管理服务项目中标公告",
+    "buyer": "漯河市第六人民医院",
+    "region": "漯河市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1702704&channelCode=H720202",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-ocyqo5",
+    "date": "2024-11-12",
+    "type": "招标",
+    "title": "漯河市第六人民医院合同能源管理服务项目-公开招标公告",
+    "buyer": "漯河市第六人民医院",
+    "region": "漯河市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1689550&channelCode=H720201",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-l9uckq",
+    "date": "2024-01-22",
+    "type": "其他",
+    "title": "周口市中心医院能源费用托管型合同能源管理服务项目",
+    "buyer": "周口市中心医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1543613&channelCode=H771401",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "zk-2024-0122-1",
     "date": "2024-01-22",
     "type": "合同",
@@ -293,5 +387,81 @@
     ],
     "status": "履约中（2034-01到期）",
     "note": "中标人：北京乾丰环境科技有限公司；2024年起完成主机/锅炉/水泵/照明/平台全链条改造"
+  },
+  {
+    "id": "auto-wh1n6n",
+    "date": "2022-05-13",
+    "type": "中标",
+    "title": "太康县第二人民医院合同能源管理服务项目中标公告",
+    "buyer": "太康县第二人民医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1130733&channelCode=H770604",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-cwuagh",
+    "date": "2022-04-28",
+    "type": "其他",
+    "title": "太康县第二人民医院合同能源管理服务项目更正公告",
+    "buyer": "太康县第二人民医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1119673&channelCode=H770604",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-ou5q3l",
+    "date": "2022-03-25",
+    "type": "终止",
+    "title": "太康县第二人民医院合同能源管理服务项目暂停公告",
+    "buyer": "太康县第二人民医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1092583&channelCode=H770604",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-adp9yz",
+    "date": "2022-03-07",
+    "type": "招标",
+    "title": "太康县第二人民医院合同能源管理服务项目公开招标公告",
+    "buyer": "太康县第二人民医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1078576&channelCode=H770604",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
   }
 ]

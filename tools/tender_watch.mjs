@@ -66,6 +66,14 @@ const strip = s => (s || '').replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')
 
 const hash = s => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return Math.abs(h).toString(36) }
 
+// 标题归一化：去 HTML、空白、标点与「公告/公示」类后缀，用于跨来源去重
+function normTitle(s) {
+  return (s || '')
+    .replace(/<[^>]+>/g, '')
+    .replace(/[\s【】\[\]（）()「」『』《》·、，,。.:：\-—_]/g, '')
+    .replace(/(公开招标公告|招标公告|中标公告|成交公告|结果公告|采购公告|更正公告|终止公告|变更公告|结果公示|中标结果公示|公告|公示)$/g, '')
+}
+
 function toDate(s) {
   const d = new Date(s)
   if (isNaN(d.getTime())) return new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)
@@ -127,7 +135,7 @@ async function srcBing() {
 async function main() {
   const existing = JSON.parse(fs.readFileSync(DATA, 'utf8'))
   const seenUrl = new Set(existing.map(t => t.url))
-  const seenTitle = new Set(existing.map(t => t.title.replace(/\s/g, '')))
+  const seenTitle = new Set(existing.map(t => normTitle(t.title) + '|' + (t.type || '')))
   const runLog = []
   const found = []
 
@@ -143,7 +151,7 @@ async function main() {
       for (const raw of items) {
         const it = { ...raw, href: raw.href || raw.link, title: (raw.title || '').replace(/<[^>]+>/g, '').trim() }
         if (!it.href || !it.title) continue
-        const key = it.title.replace(/\s/g, '')
+        const key = normTitle(it.title) + '|' + inferType(it.title)
         if (seenUrl.has(it.href) || seenTitle.has(key)) continue
         seenUrl.add(it.href); seenTitle.add(key)
         const date = /^20\d{2}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : toDate('')
