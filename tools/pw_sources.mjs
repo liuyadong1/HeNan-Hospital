@@ -309,8 +309,63 @@ export async function runPlaywright() {
   })
   await Promise.all(workers)
 
-  await browser.close()
+  // ---------- 源 4：已知静态列表页直采（按站点配置，最稳） ----------
+  const SITE_LISTS = [
+    {
+      name: '郑州市公共资源交易中心', region: '郑州市',
+      pages: [
+        'https://zzggzy.zhengzhou.gov.cn/zfcg/005001/subpage.html', // 采购公告
+        'https://zzggzy.zhengzhou.gov.cn/zfcg/005002/subpage.html', // 变更公告
+        'https://zzggzy.zhengzhou.gov.cn/zfcg/005003/subpage.html'  // 结果公示
+      ]
+    },
+    {
+      name: '洛阳市公共资源交易中心', region: '洛阳市',
+      pages: [
+        'https://lyggzyjy.ly.gov.cn/jyxx/transaction.html' // 交易信息聚合（含政府采购）
+      ]
+    },
+    {
+      name: '周口市公共资源交易中心', region: '周口市',
+      pages: [
+        'http://jyzx.zhoukou.gov.cn/jyxx/002002/transction_notice.html' // 政府采购
+      ]
+    }
+  ]
 
+  for (const site of SITE_LISTS) {
+    const rec = { target: 'sitelist', name: site.name, pages: site.pages.length, rows: 0, kept: 0, err: '' }
+    const seenT = new Set()
+    for (const url of site.pages) {
+      const page = await ctx.newPage()
+      try {
+        await page.goto(url, { waitUntil: 'commit', timeout: 30000 })
+        await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => {})
+        await page.waitForTimeout(1200)
+        const rows = await page.$$eval('a', as => as.map(a => ({
+          title: (a.innerText || '').trim().replace(/\s+/g, ' ').replace(/^【[^】]*】/, ''),
+          href: a.href,
+          row: (a.closest('li,tr,div')?.innerText || '').replace(/\s+/g, ' ')
+        })).filter(x => x.title.length >= 8 && x.title.length <= 120))
+        rec.rows += rows.length
+        for (const r of rows) {
+          if (!MUST_HOSPITAL.test(r.title) && !MUST_ENERGY.test(r.title)) continue
+          if (!MUST_HOSPITAL.test(r.title) || !MUST_ENERGY.test(r.title)) continue
+          if (seenT.has(r.title)) continue
+          seenT.add(r.title)
+          const dm = r.href.match(/\/(20\d{2})(\d{2})(\d{2})\//)
+          const date = dm ? `${dm[1]}-${dm[2]}-${dm[3]}` : normDate(r.row)
+          debug.items.push({ href: r.href, title: r.title, date, buyer: '', region: site.region, source: site.name + '（列表页）' })
+          rec.kept++
+        }
+      } catch (e) { rec.err = (rec.err || '') + ' ' + e.message.slice(0, 50) }
+      await page.close()
+    }
+    debug.targets.push(rec)
+    console.log(`  [sitelist] ${site.name} → 行 ${rec.rows} 命中 ${rec.kept}`)
+  }
+
+  await browser.close()
   const seen = new Set()
   debug.items = debug.items.filter(i => {
     const k = i.href
