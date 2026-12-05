@@ -38,6 +38,8 @@ const normDate = s => {
   return `${m[1]}-${String(m[2]).padStart(2, '0')}-${String(m[3]).padStart(2, '0')}`
 }
 
+const CLOUD_MODE = process.env.CLOUD_MODE === '1'
+
 export async function runPlaywright() {
   const debug = { targets: [], items: [] }
   const countyMap = buildCountyMap()
@@ -214,7 +216,7 @@ export async function runPlaywright() {
   }
 
   // ---------- 源 3：18 个地市公共资源交易中心（XHR 拦截，专治 SPA） ----------
-  const PORTALS = [
+  const PORTALS = CLOUD_MODE ? [] : [
     ['郑州市公共资源交易中心', 'https://zzggzy.zhengzhou.gov.cn/'],
     ['洛阳市公共资源交易中心', 'https://lyggzyjy.ly.gov.cn/'],
     ['开封市公共资源交易中心', 'https://www.kfsggzyjyw.cn/'],
@@ -337,7 +339,7 @@ export async function runPlaywright() {
     { name: '南阳市公共资源交易中心', region: '南阳市', home: 'https://ggzyjy.nanyang.gov.cn/jyxx/transactiontop.html', api: 'https://ggzyjy.nanyang.gov.cn/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew', urlBase: 'https://ggzyjy.nanyang.gov.cn/jyxx' },
     { name: '许昌市公共资源交易中心', region: '许昌市', home: 'https://ggzy.xuchang.gov.cn/', api: 'https://ggzy.xuchang.gov.cn/inteligentsearch/rest/esinteligentsearch/getFullTextDataNew', urlBase: 'https://ggzy.xuchang.gov.cn/jyxx' }
   ]
-  for (const site of SEARCH_APIS) {
+  for (const site of (CLOUD_MODE ? [] : SEARCH_APIS)) {
     const page = await ctx.newPage()
     const rec = { target: 'search-api', name: site.name, status: '', rows: 0, kept: 0, err: '' }
     try {
@@ -401,7 +403,7 @@ export async function runPlaywright() {
   }
 
   // ---------- 源 3c：商丘市公共资源交易平台（ColTableInfo 表单接口） ----------
-  {
+  if (!CLOUD_MODE) {
     const page = await ctx.newPage()
     const rec = { target: 'shangqiu-api', name: '商丘市公共资源交易中心', status: '', rows: 0, kept: 0, err: '' }
     try {
@@ -448,7 +450,7 @@ export async function runPlaywright() {
   }
 
   // ---------- 源 4：已知静态列表页直采（按站点配置，最稳） ----------
-  const SITE_LISTS = [
+  const SITE_LISTS = CLOUD_MODE ? [] : [
     {
       name: '郑州市公共资源交易中心', region: '郑州市',
       pages: [

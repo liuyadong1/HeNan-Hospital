@@ -2,7 +2,7 @@ name: 招投标每日监控
 
 on:
   schedule:
-    # 每天 08:30（北京时间）固定发信，不依赖本机是否开机
+    # 每天 08:30（北京时间）由云端发一封基线日报；云端只抓河南省政府采购网这一路
     - cron: '30 0 * * *'
   workflow_dispatch:
 
@@ -23,7 +23,8 @@ jobs:
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
       VITE_HAS_REPORTS: '1'
-      USE_PLAYWRIGHT: '0'
+      USE_PLAYWRIGHT: '1'
+      CLOUD_MODE: '1'
     steps:
       - uses: actions/checkout@v4
 
@@ -34,31 +35,16 @@ jobs:
       - name: 安装依赖
         run: npm install --no-package-lock --no-audit --no-fund
 
-      - name: 整理台账与日报
+      - name: 安装无头浏览器（Chromium）
+        run: |
+          npm install --no-save playwright@1 --no-audit --no-fund
+          npx playwright install --with-deps chromium
+        continue-on-error: true
+
+      - name: 抓取河南省政府采购网
         run: node tools/tender_watch.mjs
 
-      - name: 上传抓取调试信息
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: pw-debug
-          path: tools/out/pw-debug.json
-          if-no-files-found: ignore
-          retention-days: 7
-
-      - name: 提交台账更新
-        run: |
-          git config user.name "tender-bot"
-          git config user.email "tender-bot@users.noreply.github.com"
-          git add src/data/tenders.json
-          if git diff --staged --quiet; then
-            echo "今日无新增，跳过提交"
-          else
-            git commit -m "chore: 招投标日报 $(date -u +%F)"
-            git push
-          fi
-
-      - name: 发送邮件日报
+      - name: 发送邮件日报（每天一封基线）
         run: |
           if [ -z "$SMTP_HOST" ]; then
             echo "未配置 SMTP_HOST，跳过发信"
@@ -73,6 +59,18 @@ jobs:
           EOF
           node tools/send_mail.js /tmp/mail.conf "河南医院能源托管 · 招投标日报 $(date -u -d '+8 hour' +%F)" tools/out/digest.html tools/out/digest.txt
 
+      - name: 提交台账更新
+        run: |
+          git config user.name "tender-bot"
+          git config user.email "tender-bot@users.noreply.github.com"
+          git add src/data/tenders.json
+          if git diff --staged --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "chore: 招投标日报 $(date -u -d '+8 hour' +%F)"
+            git push
+          fi
+
       - name: 构建站点
         run: npm run build
 
@@ -82,4 +80,4 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist
           publish_branch: gh-pages
-          commit_message: "deploy: 招投标日报 $(date -u +%F)"
+          commit_message: "deploy: 招投标日报 $(date -u -d '+8 hour' +%F)"
