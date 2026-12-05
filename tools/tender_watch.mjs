@@ -272,17 +272,26 @@ async function main() {
       : `<div style="color:#6B7785;font-size:13px;background:#F8FAFD;border:1px solid #E3E8EF;border-radius:8px;padding:10px 12px">
           今日未自动命中新公告。政府招标站点普遍为动态页面且有反爬，建议用下方入口人工复核（约 2 分钟）。</div>`}
 
-  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">二、人工复核入口（已预填关键词）</h3>
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">二、近 7 天公告</h3>
+  ${recent7.length
+      ? `<table cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+        <tr style="background:#EDF1F8;color:#1F3864"><th align="left">日期</th><th align="left">类型</th><th align="left">地区</th><th align="left">标题</th></tr>
+        ${recent7.map(t => `<tr style="border-bottom:1px solid #EEF1F5"><td>${t.date}</td><td>${t.type}</td><td>${t.region || ''}</td>
+          <td><a href="${t.url}" style="color:#2E5FA3">${t.title}</a></td></tr>`).join('')}
+      </table>`
+      : `<div style="color:#6B7785;font-size:13px">近 7 天无公告。</div>`}
+
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">三、人工复核入口（已预填关键词）</h3>
   <ul style="font-size:13px;line-height:1.9;padding-left:18px">
     ${CHECK_LINKS.map(([n, u]) => `<li><a href="${u}" style="color:#2E5FA3">${n}</a></li>`).join('')}
   </ul>
 
-  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">三、近期节点</h3>
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">四、近期节点</h3>
   ${upcoming.length ? `<ul style="font-size:13px;line-height:1.8;padding-left:18px">
     ${upcoming.map(t => `<li><b>${t.date}</b> [${t.type}] ${t.title} — ${t.status}</li>`).join('')}
   </ul>` : `<div style="color:#6B7785;font-size:13px">暂无 60 天内的开标/到期节点。</div>`}
 
-  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">四、抓取日志</h3>
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">五、抓取日志</h3>
   <pre style="font-size:12px;color:#6B7785;white-space:pre-wrap;background:#F8FAFD;border:1px solid #E3E8EF;border-radius:8px;padding:10px">${runLog.join('\n')}</pre>
 
   <p style="color:#8A95A3;font-size:12px;margin-top:16px">

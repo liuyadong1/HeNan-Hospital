@@ -83,12 +83,12 @@
     },
     {
       "target": "portal",
-      "name": "濮阳市公共资源交易中心",
+      "name": "开封市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 192
+      "rows": 72
     },
     {
       "target": "portal",
@@ -101,12 +101,12 @@
     },
     {
       "target": "portal",
-      "name": "开封市公共资源交易中心",
+      "name": "濮阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 72
+      "rows": 192
     },
     {
       "target": "portal",
@@ -116,6 +116,15 @@
       "kept": 0,
       "err": "",
       "rows": 15
+    },
+    {
+      "target": "portal",
+      "name": "鹤壁市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 14
     },
     {
       "target": "portal",
@@ -136,12 +145,12 @@
     },
     {
       "target": "portal",
-      "name": "鹤壁市公共资源交易中心",
+      "name": "新乡市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 14
+      "rows": 19
     },
     {
       "target": "portal",
@@ -151,15 +160,6 @@
       "kept": 0,
       "err": "",
       "rows": 11
-    },
-    {
-      "target": "portal",
-      "name": "新乡市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 19
     },
     {
       "target": "portal",
@@ -181,21 +181,21 @@
     },
     {
       "target": "portal",
-      "name": "驻马店市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 38
-    },
-    {
-      "target": "portal",
       "name": "周口市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 12
+    },
+    {
+      "target": "portal",
+      "name": "驻马店市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 38
     },
     {
       "target": "portal",
