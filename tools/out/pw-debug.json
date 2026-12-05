@@ -48,7 +48,7 @@
       "target": "henan-zfcg",
       "query": "站内搜索 合同能源管理",
       "status": 200,
-      "rows": 79,
+      "rows": 102,
       "kept": 24,
       "err": "",
       "detail": 0,
@@ -74,15 +74,6 @@
     },
     {
       "target": "portal",
-      "name": "新乡市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 28
-    },
-    {
-      "target": "portal",
       "name": "焦作市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -92,21 +83,21 @@
     },
     {
       "target": "portal",
-      "name": "安阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 13
-    },
-    {
-      "target": "portal",
       "name": "濮阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 192
+    },
+    {
+      "target": "portal",
+      "name": "安阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 13
     },
     {
       "target": "portal",
@@ -145,24 +136,6 @@
     },
     {
       "target": "portal",
-      "name": "南阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 11
-    },
-    {
-      "target": "portal",
-      "name": "商丘市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 190
-    },
-    {
-      "target": "portal",
       "name": "鹤壁市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -172,12 +145,30 @@
     },
     {
       "target": "portal",
-      "name": "周口市公共资源交易中心",
+      "name": "南阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 12
+      "rows": 11
+    },
+    {
+      "target": "portal",
+      "name": "新乡市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 19
+    },
+    {
+      "target": "portal",
+      "name": "商丘市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 190
     },
     {
       "target": "portal",
@@ -195,7 +186,16 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 39
+      "rows": 38
+    },
+    {
+      "target": "portal",
+      "name": "周口市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
     },
     {
       "target": "portal",
@@ -266,6 +266,158 @@
   ],
   "items": [
     {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1778243&channelCode=H721401",
+      "title": "漯河市第六人民医院合同能源管理服务项目",
+      "date": "2025-05-15",
+      "buyer": "漯河市第六人民医院",
+      "region": "漯河市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1774369&channelCode=H720202",
+      "title": "漯河市中医院合同能源管理服务项目-中标公告",
+      "date": "2025-05-08",
+      "buyer": "河南嵩汇工程管理有限公司",
+      "region": "漯河市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1764843&channelCode=H720201",
+      "title": "漯河市中医院合同能源管理服务项目-公开招标公告",
+      "date": "2025-04-17",
+      "buyer": "河南嵩汇工程管理有限公司",
+      "region": "漯河市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1702704&channelCode=H720202",
+      "title": "漯河市第六人民医院合同能源管理服务项目中标公告",
+      "date": "2024-12-03",
+      "buyer": "河南鼎优工程管理有限公司",
+      "region": "漯河市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1689550&channelCode=H720201",
+      "title": "漯河市第六人民医院合同能源管理服务项目-公开招标公告",
+      "date": "2024-11-12",
+      "buyer": "河南鼎优工程管理有限公司",
+      "region": "漯河市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1130733&channelCode=H770604",
+      "title": "太康县第二人民医院合同能源管理服务项目中标公告",
+      "date": "2022-05-13",
+      "buyer": "河南中禹招标代理有限公司",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1119673&channelCode=H770604",
+      "title": "太康县第二人民医院合同能源管理服务项目更正公告",
+      "date": "2022-04-28",
+      "buyer": "河南中禹招标代理有限公司",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1092583&channelCode=H770604",
+      "title": "太康县第二人民医院合同能源管理服务项目暂停公告",
+      "date": "2022-03-25",
+      "buyer": "河南中禹招标代理有限公司",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1078576&channelCode=H770604",
+      "title": "太康县第二人民医院合同能源管理服务项目公开招标公告",
+      "date": "2022-03-07",
+      "buyer": "河南中禹招标代理有限公司",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2055522&channelCode=H600101",
+      "title": "河南省人民医院能源托管服务采购项目-公开招标公告",
+      "date": "2026-12-04",
+      "buyer": "河南省人民医院",
+      "region": "河南省",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2047026&channelCode=H770601",
+      "title": "周口市第一人民医院能源托管服务管理项目-公开招标公告",
+      "date": "2026-11-19",
+      "buyer": "周口市第一人民医院",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1870494&channelCode=H730207",
+      "title": "卢氏县人民医院能源托管服务项目2025年10至12月政府采购意向",
+      "date": "2025-10-30",
+      "buyer": "卢氏县人民医院",
+      "region": "三门峡市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1721344&channelCode=H790605",
+      "title": "济源市中医院能源托管服务项目终止公告",
+      "date": "2024-12-31",
+      "buyer": "河南省正济工程咨询有限公司",
+      "region": "济源市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1706088&channelCode=H790603",
+      "title": "济源市中医院能源托管服务项目暂停公告",
+      "date": "2024-12-09",
+      "buyer": "河南省正济工程咨询有限公司",
+      "region": "济源市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1702065&channelCode=H790601",
+      "title": "济源市中医院能源托管服务项目公开招标公告",
+      "date": "2024-12-02",
+      "buyer": "河南省正济工程咨询有限公司",
+      "region": "济源市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1651392&channelCode=H771401",
+      "title": "沈丘县人民医院能源托管服务管理项目",
+      "date": "2024-08-30",
+      "buyer": "沈丘县人民医院",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1638481&channelCode=H790607",
+      "title": "济源市中医院能源托管服务项目2024年9至10月政府采购意向",
+      "date": "2024-08-07",
+      "buyer": "济源市中医院",
+      "region": "济源市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1633485&channelCode=H770602",
+      "title": "沈丘县人民医院能源托管服务管理项目-中标公告",
+      "date": "2024-07-30",
+      "buyer": "周口市公共资源交易中心(周口市政府采购中心)",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1619700&channelCode=H770601",
+      "title": "沈丘县人民医院能源托管服务管理项目-公开招标公告",
+      "date": "2024-07-09",
+      "buyer": "周口市公共资源交易中心(周口市政府采购中心)",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
       "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2053888&channelCode=H770602",
       "title": "周口市中医院能源费用托管服务项目-中标公告",
       "date": "2026-12-02",
@@ -303,158 +455,6 @@
       "date": "2023-12-18",
       "buyer": "周口市公共资源交易中心(周口市政府采购中心)",
       "region": "周口市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1511601&channelCode=H770601",
-      "title": "周口市中心医院能源费用托管型合同能源管理服务项目-公开招标公告",
-      "date": "2023-11-27",
-      "buyer": "周口市公共资源交易中心(周口市政府采购中心)",
-      "region": "周口市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1586361&channelCode=H601401",
-      "title": "郑州大学第二附属医院节能改造(包1-电梯4部）项目",
-      "date": "2024-05-08",
-      "buyer": "郑州大学第二附属医院",
-      "region": "郑州市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1580313&channelCode=H600102",
-      "title": "郑州大学第二附属医院节能改造(包1-电梯4部）项目-成交公告",
-      "date": "2024-04-24",
-      "buyer": "河南省公共资源交易中心",
-      "region": "郑州市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=792342&channelCode=D760301",
-      "title": "新安县人民医院节能改造项目",
-      "date": "2021-04-21",
-      "buyer": "新安县人民医院",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=682673&channelCode=D760502",
-      "title": "新安县人民医院节能改造项目（二次）中标公告",
-      "date": "2020-12-07",
-      "buyer": "河南志峰招标代理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=676948&channelCode=D760202",
-      "title": "新安县人民医院节能改造项目（二次）中标候选人公示",
-      "date": "2020-12-02",
-      "buyer": "河南志峰招标代理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=649774&channelCode=D760507",
-      "title": "新安县人民医院节能改造项目（二次）招标公告",
-      "date": "2020-11-09",
-      "buyer": "河南志峰招标代理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=641558&channelCode=D760505",
-      "title": "新安县人民医院节能改造项目流标公告",
-      "date": "2020-11-02",
-      "buyer": "河南志峰招标代理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=617344&channelCode=D760507",
-      "title": "新安县人民医院节能改造项目招标公告",
-      "date": "2020-09-30",
-      "buyer": "河南志峰招标代理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1612525&channelCode=E000301",
-      "title": "清丰县卫生健康委员会清丰县人民医院综合能源利用投资、建设、运营管理项目",
-      "date": "2024-06-25",
-      "buyer": "清丰县卫生健康委员会",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1586139&channelCode=E000503",
-      "title": "清丰县卫生健康委员会清丰县人民医院综合能源利用投资、建设、运营管理项目-中标公告",
-      "date": "2024-05-08",
-      "buyer": "河南向生工程管理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1583119&channelCode=E000504",
-      "title": "清丰县卫生健康委员会清丰县人民医院综合能源利用投资、建设、运营管理项目-澄清公告",
-      "date": "2024-04-29",
-      "buyer": "河南向生工程管理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1576674&channelCode=E000502",
-      "title": "清丰县卫生健康委员会清丰县人民医院综合能源利用投资、建设、运营管理项目-公开招标公告",
-      "date": "2024-04-17",
-      "buyer": "河南向生工程管理有限公司",
-      "region": "河南省",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1499349&channelCode=H791401",
-      "title": "济源市人民医院综合能源托管服务项目",
-      "date": "2023-11-07",
-      "buyer": "济源市人民医院",
-      "region": "济源市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1471288&channelCode=H790602",
-      "title": "济源市人民医院综合能源托管服务项目中标结果公告",
-      "date": "2023-09-15",
-      "buyer": "河南永正项目管理有限公司",
-      "region": "济源市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1455792&channelCode=H790603",
-      "title": "济源市人民医院综合能源托管服务项目澄清公告",
-      "date": "2023-08-23",
-      "buyer": "河南永正项目管理有限公司",
-      "region": "济源市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1448695&channelCode=H790601",
-      "title": "济源市人民医院综合能源托管服务项目招标公告",
-      "date": "2023-08-10",
-      "buyer": "河南永正项目管理有限公司",
-      "region": "济源市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1354543&channelCode=H790607",
-      "title": "济源市人民医院综合能源托管服务项目2023年2至3月政府采购意向",
-      "date": "2023-02-21",
-      "buyer": "济源市人民医院",
-      "region": "济源市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2053271&channelCode=D541401",
-      "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目",
-      "date": "2026-12-01",
-      "buyer": "潢川县人民医院",
-      "region": "信阳市",
       "source": "河南省政府采购网（浏览器）"
     },
     {

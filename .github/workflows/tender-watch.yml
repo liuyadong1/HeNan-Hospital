@@ -2,8 +2,8 @@ name: 招投标每日监控
 
 on:
   schedule:
-    # 仅保留 14:30（北京时间）一次作为备份：早上 08:20 由本机抓取后触发 workflow_dispatch
-    - cron: '30 6 * * *'
+    # 每天 08:30（北京时间）固定发信，不依赖本机是否开机
+    - cron: '30 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
       SMTP_PASS: ${{ secrets.SMTP_PASS }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
       VITE_HAS_REPORTS: '1'
-      USE_PLAYWRIGHT: '1'
+      USE_PLAYWRIGHT: '0'
     steps:
       - uses: actions/checkout@v4
 
@@ -34,13 +34,7 @@ jobs:
       - name: 安装依赖
         run: npm install --no-package-lock --no-audit --no-fund
 
-      - name: 安装无头浏览器（Chromium）
-        run: |
-          npm install --no-save playwright@1 --no-audit --no-fund
-          npx playwright install --with-deps chromium
-        continue-on-error: true
-
-      - name: 抓取招投标信息
+      - name: 整理台账与日报
         run: node tools/tender_watch.mjs
 
       - name: 上传抓取调试信息
