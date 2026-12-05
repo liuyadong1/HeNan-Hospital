@@ -228,13 +228,24 @@ async function main() {
 
   fs.mkdirSync(OUT, { recursive: true })
   const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10)
+  // 近 7 天公告（按公告日期，不依赖“本次新增”，云端只整理时也有内容）
+  const since7 = new Date(Date.now() + 8 * 3600e3 - 6 * 864e5).toISOString().slice(0, 10)
+  const recent7 = merged
+    .filter(t => t.date && t.date >= since7)
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 10)
 
   const txt = [
     `河南医院能源托管 · 招投标日报 ${today}`,
-    `自动抓取新增：${found.length} 条　累计台账：${merged.length} 条`,
+    `本次新增：${found.length} 条　近7天公告：${recent7.length} 条　累计台账：${merged.length} 条`,
     '',
-    found.length ? '【新增】' : '【新增】今日未命中（政府站点多为动态页/反爬，请用下方清单人工复核）',
+    found.length ? '【本次新增】' : '【本次新增】无（今日抓取未命中新公告；本机抓取结果已并入台账，见下方“近7天公告”）',
     ...found.map(t => `  · [${t.type}] ${t.title}\n    ${t.url}`),
+    '',
+    '【近7天公告】',
+    ...(recent7.length
+      ? recent7.map(t => `  · ${t.date} [${t.type}] ${t.title}\n    ${t.url}`)
+      : ['  · 近7天无公告']),
     '',
     '【今日人工复核清单】',
     ...CHECK_LINKS.map(([n, u]) => `  · ${n}\n    ${u}`),
@@ -249,9 +260,9 @@ async function main() {
 
   const html = `<div style="font-family:'Microsoft YaHei',sans-serif;max-width:760px;color:#1B2433">
   <h2 style="color:#1F3864;margin:0 0 4px">河南医院能源托管 · 招投标日报</h2>
-  <div style="color:#6B7785;font-size:13px">${today}　自动新增 <b>${found.length}</b> 条　台账累计 ${merged.length} 条</div>
+  <div style="color:#6B7785;font-size:13px">${today}　本次新增 <b>${found.length}</b> 条　近7天公告 <b>${recent7.length}</b> 条　台账累计 ${merged.length} 条</div>
 
-  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">一、今日新增</h3>
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">一、本次新增</h3>
   ${found.length
       ? `<table cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
         <tr style="background:#EDF1F8;color:#1F3864"><th align="left">日期</th><th align="left">类型</th><th align="left">标题</th></tr>
