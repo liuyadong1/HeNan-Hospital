@@ -65,12 +65,12 @@
     },
     {
       "target": "portal",
-      "name": "洛阳市公共资源交易中心",
+      "name": "新乡市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 12
+      "rows": 4
     },
     {
       "target": "portal",
@@ -92,21 +92,21 @@
     },
     {
       "target": "portal",
-      "name": "安阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 13
-    },
-    {
-      "target": "portal",
       "name": "濮阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 192
+    },
+    {
+      "target": "portal",
+      "name": "洛阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
     },
     {
       "target": "portal",
@@ -119,12 +119,12 @@
     },
     {
       "target": "portal",
-      "name": "鹤壁市公共资源交易中心",
+      "name": "三门峡市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 14
+      "rows": 78
     },
     {
       "target": "portal",
@@ -136,21 +136,12 @@
     },
     {
       "target": "portal",
-      "name": "三门峡市公共资源交易中心",
+      "name": "安阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 78
-    },
-    {
-      "target": "portal",
-      "name": "新乡市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 19
+      "rows": 13
     },
     {
       "target": "portal",
@@ -181,15 +172,6 @@
     },
     {
       "target": "portal",
-      "name": "周口市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 12
-    },
-    {
-      "target": "portal",
       "name": "驻马店市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -199,12 +181,21 @@
     },
     {
       "target": "portal",
-      "name": "平顶山市公共资源交易中心",
+      "name": "鹤壁市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 58
+      "rows": 14
+    },
+    {
+      "target": "portal",
+      "name": "周口市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
     },
     {
       "target": "portal",
@@ -214,6 +205,14 @@
       "kept": 0,
       "err": "",
       "rows": 72
+    },
+    {
+      "target": "portal",
+      "name": "平顶山市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": ""
     },
     {
       "target": "search-api",
