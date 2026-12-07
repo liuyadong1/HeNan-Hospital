@@ -1,28 +1,12 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { useRouter } from 'vue-router'
 import { HOSPITALS, META, GRADE_LABEL, fmt, stClass } from '../data'
+import { calib, OPEN, factor, fOf, feeOf } from '../caliber'
+import CaliberSwitch from '../components/CaliberSwitch.vue'
 
 const router = useRouter()
 const T = META.total
-
-/* ---------- 口径切换：行业均值 / 龙头实测校准 ---------- */
-type Caliber = 'model' | 'calibrated'
-const calib = ref<Caliber>((localStorage.getItem('hnem_calib') as Caliber) || 'model')
-watch(calib, v => { try { localStorage.setItem('hnem_calib', v) } catch {} })
-
-const OPEN = new Set(['未托管', '方案编制中'])
-
-/** 修正系数：三甲且≥20万㎡ ×2.0；其他三甲 ×1.5；三级 ×1.25；二级及以下 ×1.0 */
-function factor(h: any): number {
-  const lv = h.level || ''
-  const area = h.area || 0
-  if (lv.includes('三甲') && area >= 20) return 2
-  if (lv.includes('三甲')) return 1.5
-  if (lv.includes('三级')) return 1.25
-  return 1
-}
-const fOf = (h: any) => (calib.value === 'calibrated' ? factor(h) : 1)
 
 const agg = computed(() => {
   let fee = 0, pool = 0, pot = 0
@@ -79,20 +63,7 @@ function go(id: number) { router.push(`/hospital/${id}`) }
 
 <template>
   <div class="page">
-    <div class="card" style="padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-      <div>
-        <b style="color:#1F3864">统计口径</b>
-        <span class="hsub" style="margin-left:8px">
-          {{ calib === 'model'
-            ? '行业均值（三甲 132 kWh/㎡·a），保守口径'
-            : '龙头实测校准（按等级+规模 ×1.0—2.0），接近真实' }}
-        </span>
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn" :class="{ ghost: calib !== 'model' }" @click="calib = 'model'">行业均值</button>
-        <button class="btn" :class="{ ghost: calib !== 'calibrated' }" @click="calib = 'calibrated'">龙头实测校准</button>
-      </div>
-    </div>
+    <CaliberSwitch />
     <div class="note" style="margin:8px 2px 0">
       校准依据：河南省人民医院 2026-12 能源托管招标文件披露年用电 10,095 万kWh、用气 369.9 万m³、用水 210.8 万吨，
       折标煤 17,079 吨；按 35 万㎡ 折算电耗强度 288 kWh/㎡·a，为模型假定（132）的 2.2 倍。

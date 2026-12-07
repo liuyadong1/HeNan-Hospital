@@ -3,6 +3,8 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { HOSPITALS, META, CITY_ORDER, GRADE_LABEL, fmt, stClass } from '../data'
 import tendersRaw from '../data/tenders.json'
+import { calib, factor, fOf, feeOf, contractOf } from '../caliber'
+import CaliberSwitch from '../components/CaliberSwitch.vue'
 
 /* 每家医院命中的招投标记录数（严格全名匹配，与详情页口径一致） */
 const normName = (s: string) => String(s || '').replace(/[（）()\s·、，,。.]/g, '')
@@ -66,7 +68,7 @@ const rows = computed(() => {
   return list.sort(cmp[sort.value] || cmp.fee)
 })
 
-const sumFee = computed(() => rows.value.reduce((s, h) => s + h.fee, 0))
+const sumFee = computed(() => rows.value.reduce((s, h) => s + feeOf(h), 0))
 const filtered = computed(() => !!(kw.value || city.value || county.value || level.value || emc.value || grade.value))
 
 function reset() { router.replace({ query: {} }) }
@@ -75,12 +77,12 @@ function exportCsv() {
   const head = ['序号', '医院', '地市', '县区', '等级', '性质', '床位', '建筑面积(万㎡)', '预算收入(亿元)',
     '年能源费用(万元)', '托管标的额(万元)', '托管现状', '在位方', '评级', '评分']
   const body = rows.value.map((h, i) => [i + 1, h.name, h.city, h.county, h.level, h.nature, h.beds,
-    h.area, h.revenue, h.fee, h.feeContract, h.emc, h.vendor, h.grade, h.score])
+    h.area, h.revenue, Math.round(feeOf(h)), Math.round(contractOf(h)), h.emc, h.vendor, h.grade, h.score])
   const csv = [head, ...body].map(r => r.map(x => `"${String(x ?? '').replace(/"/g, '""')}"`).join(',')).join('\n')
   const blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8' })
   const a = document.createElement('a')
   a.href = URL.createObjectURL(blob)
-  a.download = `河南医院能源托管标的_${new Date().toISOString().slice(0, 10)}.csv`
+  a.download = `河南医院能源托管标的_${calib.value === 'calibrated' ? '校准口径_' : ''}${new Date().toISOString().slice(0, 10)}.csv`
   a.click()
   URL.revokeObjectURL(a.href)
 }
@@ -113,9 +115,12 @@ function exportCsv() {
       <button class="btn ghost" @click="reset">重置</button>
     </div>
 
+    <CaliberSwitch compact />
+
     <div class="meta-line">
       <div>
         共 <b>{{ rows.length }}</b> 家，能源费用合计 <b>{{ fmt(sumFee) }}</b> 万元/年
+        <span v-if="calib === 'calibrated'" class="small" style="color:#B00020">（已按龙头实测校准）</span>
         <span v-if="filtered" class="small">（已筛选，链接可直接分享）</span>
       </div>
       <div style="display:flex;gap:10px;align-items:center">
@@ -162,7 +167,10 @@ function exportCsv() {
             <td class="m-hide">{{ h.level }}</td>
             <td class="num m-hide">{{ fmt(h.beds) }}</td>
             <td class="num m-hide">{{ fmt(h.area, 1) }}</td>
-            <td class="num"><b>{{ fmt(h.fee) }}</b></td>
+            <td class="num">
+              <b>{{ fmt(feeOf(h)) }}</b>
+              <span v-if="calib === 'calibrated'" class="hsub"> ×{{ factor(h) }}</span>
+            </td>
             <td><span class="st" :class="stClass(h.emc)">{{ h.emc }}</span></td>
             <td><span class="tag" :class="'g-' + h.grade">{{ h.grade }}</span></td>
           </tr>
