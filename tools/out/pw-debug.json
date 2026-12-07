@@ -56,6 +56,15 @@
     },
     {
       "target": "portal",
+      "name": "洛阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
+    },
+    {
+      "target": "portal",
       "name": "郑州市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -70,7 +79,7 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 4
+      "rows": 25
     },
     {
       "target": "portal",
@@ -83,12 +92,12 @@
     },
     {
       "target": "portal",
-      "name": "开封市公共资源交易中心",
+      "name": "安阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 72
+      "rows": 13
     },
     {
       "target": "portal",
@@ -97,16 +106,16 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 192
+      "rows": 197
     },
     {
       "target": "portal",
-      "name": "洛阳市公共资源交易中心",
+      "name": "开封市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 12
+      "rows": 72
     },
     {
       "target": "portal",
@@ -119,15 +128,6 @@
     },
     {
       "target": "portal",
-      "name": "三门峡市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 78
-    },
-    {
-      "target": "portal",
       "name": "漯河市公共资源交易中心",
       "status": 200,
       "jsonHits": 1,
@@ -136,12 +136,12 @@
     },
     {
       "target": "portal",
-      "name": "安阳市公共资源交易中心",
+      "name": "三门峡市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 13
+      "rows": 78
     },
     {
       "target": "portal",
@@ -163,6 +163,15 @@
     },
     {
       "target": "portal",
+      "name": "鹤壁市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 14
+    },
+    {
+      "target": "portal",
       "name": "信阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -172,21 +181,21 @@
     },
     {
       "target": "portal",
+      "name": "平顶山市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 58
+    },
+    {
+      "target": "portal",
       "name": "驻马店市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 38
-    },
-    {
-      "target": "portal",
-      "name": "鹤壁市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 14
+      "rows": 39
     },
     {
       "target": "portal",
@@ -205,14 +214,6 @@
       "kept": 0,
       "err": "",
       "rows": 72
-    },
-    {
-      "target": "portal",
-      "name": "平顶山市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": ""
     },
     {
       "target": "search-api",
