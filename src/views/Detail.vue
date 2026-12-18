@@ -117,6 +117,10 @@ async function confirmCode() {
         <div>{{ h.conf }}</div>
         <div class="k">窗口分层</div>
         <div>{{ PIPE_LABEL[h.pipeline] }}</div>
+        <template v-if="h.buildNote">
+          <div class="k">在建 / 新院区</div>
+          <div><span class="badge" style="background:#FDF3DC;color:#8A5A05">在建</span> {{ h.buildNote }}</div>
+        </template>
       </div>
     </div>
 

@@ -9,6 +9,7 @@ import CaliberSwitch from '../components/CaliberSwitch.vue'
 /* 每家医院命中的招投标记录数（严格全名匹配，与详情页口径一致） */
 const normName = (s: string) => String(s || '').replace(/[（）()\s·、，,。.]/g, '')
 const TENDER_TEXTS = (tendersRaw as any[]).map(t => normName((t.title || '') + ' ' + (t.buyer || '')))
+const BUILD_N = (HOSPITALS as any[]).filter(x => x.buildNote).length
 const TENDER_COUNT = new Map<number, number>()
 for (const x of HOSPITALS as any[]) {
   const key = normName(x.name)
@@ -36,6 +37,7 @@ const county = computed({ get: () => q('county'), set: v => setQ({ county: v }) 
 const level = computed({ get: () => q('level'), set: v => setQ({ level: v }) })
 const emc = computed({ get: () => q('emc'), set: v => setQ({ emc: v }) })
 const grade = computed({ get: () => q('grade'), set: v => setQ({ grade: v }) })
+const buildOnly = computed({ get: () => q('b') === '1', set: v => setQ({ b: v ? '1' : undefined }) })
 const sort = computed({ get: () => q('sort') || 'fee', set: v => setQ({ sort: v }) })
 
 const countyList = computed(() => {
@@ -51,6 +53,7 @@ const rows = computed(() => {
     if (level.value && h.level !== level.value) return false
     if (emc.value && h.emc !== emc.value) return false
     if (grade.value && h.grade !== grade.value) return false
+    if (buildOnly.value && !h.buildNote) return false
     if (k) {
       const s = `${h.name} ${h.alias} ${h.city} ${h.county} ${h.vendor}`.toLowerCase()
       if (!s.includes(k)) return false
@@ -69,7 +72,7 @@ const rows = computed(() => {
 })
 
 const sumFee = computed(() => rows.value.reduce((s, h) => s + feeOf(h), 0))
-const filtered = computed(() => !!(kw.value || city.value || county.value || level.value || emc.value || grade.value))
+const filtered = computed(() => !!(kw.value || city.value || county.value || level.value || emc.value || grade.value || buildOnly.value))
 
 function reset() { router.replace({ query: {} }) }
 function open(id: number) { router.push(`/hospital/${id}`) }
@@ -112,7 +115,7 @@ function exportCsv() {
         <option value="">全部评级</option>
         <option v-for="g in ['A', 'B', 'C', 'D']" :key="g" :value="g">{{ GRADE_LABEL[g] }}</option>
       </select>
-      <button class="btn ghost" @click="reset">重置</button>
+      <button class="btn" :class="{ ghost: !buildOnly }" @click="buildOnly = !buildOnly">在建/新院区 ({{ BUILD_N }})</button>`r`n      <button class="btn ghost" @click="reset">重置</button>
     </div>
 
     <CaliberSwitch compact />
@@ -160,6 +163,7 @@ function exportCsv() {
                 <span v-if="tenderCount(h) " class="badge" style="background:#E6EFFA;color:#24548F" title="已抓到招投标记录">
                   招标 {{ tenderCount(h) }}
                 </span>
+                <span v-if="h.buildNote" class="badge" style="background:#FDF3DC;color:#8A5A05;margin-left:4px" :title="h.buildNote">在建</span>
               </div>
               <div class="hsub">{{ h.alias || (h.kind + '医院') }}{{ h.nature === '民营' ? ' · 民营' : '' }}</div>
             </td>
