@@ -3,13 +3,12 @@
     {
       "target": "ccgp",
       "query": "医院 能源托管",
-      "status": 500,
+      "status": "",
       "rows": 0,
       "kept": 0,
-      "err": "",
+      "err": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://search.ccgp.gov.cn/bxsearch?searchtype=1&page_index=1&bidSort=0&pinMu=0&bidType=0&d",
       "title": "",
-      "htmlLen": 60,
-      "snippet": "Internal Server Error"
+      "htmlLen": 0
     },
     {
       "target": "ccgp",
@@ -48,20 +47,11 @@
       "target": "henan-zfcg",
       "query": "站内搜索 合同能源管理",
       "status": 200,
-      "rows": 102,
+      "rows": 104,
       "kept": 24,
       "err": "",
       "detail": 0,
       "kw": "医院 合同能源管理/医院 能源托管/医院 能源费用托管/医院 节能改造/医院 能源审计/医院 综合能源/医院 地源热泵/医院 锅炉改造/医院 能源站/医院 空调节能/医院 供冷/医院 节能服务/卫生院 节能/妇幼保健院 能源/医院 能源管理/医院 绿色低碳"
-    },
-    {
-      "target": "portal",
-      "name": "洛阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 12
     },
     {
       "target": "portal",
@@ -79,7 +69,16 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 25
+      "rows": 33
+    },
+    {
+      "target": "portal",
+      "name": "洛阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 12
     },
     {
       "target": "portal",
@@ -105,8 +104,7 @@
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
-      "err": "",
-      "rows": 197
+      "err": ""
     },
     {
       "target": "portal",
@@ -128,11 +126,12 @@
     },
     {
       "target": "portal",
-      "name": "漯河市公共资源交易中心",
+      "name": "鹤壁市公共资源交易中心",
       "status": 200,
-      "jsonHits": 1,
-      "kept": 7,
-      "err": ""
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 14
     },
     {
       "target": "portal",
@@ -142,6 +141,14 @@
       "kept": 0,
       "err": "",
       "rows": 78
+    },
+    {
+      "target": "portal",
+      "name": "漯河市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 1,
+      "kept": 7,
+      "err": ""
     },
     {
       "target": "portal",
@@ -159,16 +166,7 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 190
-    },
-    {
-      "target": "portal",
-      "name": "鹤壁市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 14
+      "rows": 195
     },
     {
       "target": "portal",
@@ -178,15 +176,6 @@
       "kept": 0,
       "err": "",
       "rows": 57
-    },
-    {
-      "target": "portal",
-      "name": "平顶山市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 58
     },
     {
       "target": "portal",
@@ -216,11 +205,20 @@
       "rows": 72
     },
     {
+      "target": "portal",
+      "name": "平顶山市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 0
+    },
+    {
       "target": "search-api",
       "name": "南阳市公共资源交易中心",
       "status": "200",
-      "rows": 406,
-      "kept": 5,
+      "rows": 506,
+      "kept": 4,
       "err": ""
     },
     {
@@ -338,6 +336,22 @@
       "source": "河南省政府采购网（浏览器）"
     },
     {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2062665&channelCode=H770601",
+      "title": "周口市第一人民医院能源托管服务管理项目-公开招标公告",
+      "date": "2026-12-17",
+      "buyer": "周口市第一人民医院",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2060085&channelCode=H770605",
+      "title": "周口市第一人民医院能源托管服务管理项目-废标（终止）公告",
+      "date": "2026-12-14",
+      "buyer": "周口市第一人民医院",
+      "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
       "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2055522&channelCode=H600101",
       "title": "河南省人民医院能源托管服务采购项目-公开招标公告",
       "date": "2026-12-04",
@@ -442,22 +456,6 @@
       "source": "河南省政府采购网（浏览器）"
     },
     {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1543613&channelCode=H771401",
-      "title": "周口市中心医院能源费用托管型合同能源管理服务项目",
-      "date": "2024-01-22",
-      "buyer": "周口市中心医院",
-      "region": "周口市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=1525302&channelCode=H770602",
-      "title": "周口市中心医院能源费用托管型合同能源管理服务项目-中标公告",
-      "date": "2023-12-18",
-      "buyer": "周口市公共资源交易中心(周口市政府采购中心)",
-      "region": "周口市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
       "title": "漯河市第三人民医院（漯河市妇幼保健院）<b style='color:#3688D2'>合同能源管理</b>服务项目中标公告",
       "link": "https://ggzy.luohe.gov.cn/front/bidcontent/9005002003/f0793dc7fd264f36859384bcd15f0d97",
       "date": "2025-05-30",
@@ -493,14 +491,6 @@
       "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001004/20260130/369770a9-db85-4fd7-97c0-facebf415979.html",
       "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第一标段定标候选人公示",
       "date": "2026-01-30",
-      "buyer": "",
-      "region": "南阳市",
-      "source": "南阳市公共资源交易中心（接口）"
-    },
-    {
-      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001002/20260106/0bc4ef4a-28ed-4e1e-acb5-111239db1ffb.html",
-      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目招标公告",
-      "date": "2026-01-06",
       "buyer": "",
       "region": "南阳市",
       "source": "南阳市公共资源交易中心（接口）"
