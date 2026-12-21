@@ -48,7 +48,7 @@
       "target": "henan-zfcg",
       "query": "站内搜索 合同能源管理",
       "status": 200,
-      "rows": 104,
+      "rows": 105,
       "kept": 24,
       "err": "",
       "detail": 0,
@@ -65,21 +65,21 @@
     },
     {
       "target": "portal",
-      "name": "新乡市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 19
-    },
-    {
-      "target": "portal",
       "name": "洛阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 1,
       "kept": 0,
       "err": "",
       "rows": 12
+    },
+    {
+      "target": "portal",
+      "name": "新乡市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 34
     },
     {
       "target": "portal",
@@ -101,15 +101,6 @@
     },
     {
       "target": "portal",
-      "name": "开封市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 72
-    },
-    {
-      "target": "portal",
       "name": "濮阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
@@ -118,12 +109,12 @@
     },
     {
       "target": "portal",
-      "name": "许昌市公共资源交易中心",
+      "name": "开封市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 15
+      "rows": 72
     },
     {
       "target": "portal",
@@ -136,12 +127,12 @@
     },
     {
       "target": "portal",
-      "name": "三门峡市公共资源交易中心",
+      "name": "许昌市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 78
+      "rows": 15
     },
     {
       "target": "portal",
@@ -150,6 +141,15 @@
       "jsonHits": 1,
       "kept": 7,
       "err": ""
+    },
+    {
+      "target": "portal",
+      "name": "三门峡市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 78
     },
     {
       "target": "portal",
@@ -162,12 +162,12 @@
     },
     {
       "target": "portal",
-      "name": "信阳市公共资源交易中心",
+      "name": "商丘市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 57
+      "rows": 195
     },
     {
       "target": "portal",
@@ -180,12 +180,21 @@
     },
     {
       "target": "portal",
+      "name": "信阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 57
+    },
+    {
+      "target": "portal",
       "name": "驻马店市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 38
+      "rows": 39
     },
     {
       "target": "portal",
@@ -198,19 +207,12 @@
     },
     {
       "target": "portal",
-      "name": "商丘市公共资源交易中心",
-      "status": "",
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://ggzyjy.shangqiu.gov.cn"
-    },
-    {
-      "target": "portal",
       "name": "平顶山市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
-      "err": ""
+      "err": "",
+      "rows": 58
     },
     {
       "target": "search-api",
@@ -231,10 +233,10 @@
     {
       "target": "shangqiu-api",
       "name": "商丘市公共资源交易中心",
-      "status": "",
-      "rows": 0,
+      "status": "200",
+      "rows": 65,
       "kept": 0,
-      "err": "page.goto: Timeout 35000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"https://ggzyjy.shangqiu.gov.cn"
+      "err": ""
     },
     {
       "target": "sitelist",
@@ -332,6 +334,14 @@
       "date": "2022-03-07",
       "buyer": "河南中禹招标代理有限公司",
       "region": "周口市",
+      "source": "河南省政府采购网（浏览器）"
+    },
+    {
+      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2064014&channelCode=H600103",
+      "title": "河南省人民医院能源托管服务采购项目-更正公告",
+      "date": "2026-12-21",
+      "buyer": "河南省人民医院",
+      "region": "河南省",
       "source": "河南省政府采购网（浏览器）"
     },
     {
@@ -442,14 +452,6 @@
       "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2049046&channelCode=H770603",
       "title": "周口市中医院能源费用托管服务项目-更正公告",
       "date": "2026-11-24",
-      "buyer": "周口市中医院",
-      "region": "周口市",
-      "source": "河南省政府采购网（浏览器）"
-    },
-    {
-      "href": "https://zfcg.henan.gov.cn/henan/content?infoId=2042443&channelCode=H770601",
-      "title": "周口市中医院能源费用托管服务项目-公开招标公告",
-      "date": "2026-11-10",
       "buyer": "周口市中医院",
       "region": "周口市",
       "source": "河南省政府采购网（浏览器）"
