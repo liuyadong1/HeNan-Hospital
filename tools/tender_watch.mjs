@@ -135,7 +135,27 @@ async function srcBing() {
 async function main() {
   const existing = JSON.parse(fs.readFileSync(DATA, 'utf8'))
   const seenUrl = new Set(existing.map(t => t.url))
-  const seenTitle = new Set(existing.map(t => normTitle(t.title) + '|' + (t.type || '')))
+  // 2026-12-21 修复：原来用「标题归一化 + 类型」去重，导致「废标后重新招标」的同名公告
+  // （标题相同、URL/日期不同）被当成重复丢掉。改为「URL 相同，或 同名同类型且公告日期相差 ≤2 天」才算重复。
+  const seenKD = new Map() // normTitle|type -> [date,...]
+  const addKD = (title, type, date) => {
+    const k = normTitle(title) + '|' + (type || '')
+    if (!seenKD.has(k)) seenKD.set(k, [])
+    seenKD.get(k).push(date || '')
+  }
+  existing.forEach(t => addKD(t.title, t.type, t.date))
+  const dayDiff = (a, b) => {
+    if (!a || !b) return 0
+    const ta = new Date(a).getTime(), tb = new Date(b).getTime()
+    if (isNaN(ta) || isNaN(tb)) return 0
+    return Math.abs(ta - tb) / 864e5
+  }
+  const isDup = (href, title, type, date) => {
+    if (seenUrl.has(href)) return true
+    const arr = seenKD.get(normTitle(title) + '|' + (type || '')) || []
+    return arr.some(d => dayDiff(d, date) <= 2)
+  }
+  const remember = (href, title, type, date) => { seenUrl.add(href); addKD(title, type, date) }
   const runLog = []
   const found = []
 
@@ -151,10 +171,10 @@ async function main() {
       for (const raw of items) {
         const it = { ...raw, href: raw.href || raw.link, title: (raw.title || '').replace(/<[^>]+>/g, '').trim() }
         if (!it.href || !it.title) continue
-        const key = normTitle(it.title) + '|' + inferType(it.title)
-        if (seenUrl.has(it.href) || seenTitle.has(key)) continue
-        seenUrl.add(it.href); seenTitle.add(key)
+        const _ty = inferType(it.title)
         const date = /^20\d{2}-\d{2}-\d{2}$/.test(it.date || '') ? it.date : toDate('')
+        if (isDup(it.href, it.title, _ty, date)) continue
+        remember(it.href, it.title, _ty, date)
         found.push({
           id: 'auto-' + hash(it.href),
           date,
@@ -183,9 +203,9 @@ async function main() {
       const stats = res.filter(x => x.src)
       stats.forEach(s => runLog.push(`${name} · ${s.kw || s.q} → HTTP ${s.status}，解析 ${s.n} 条`))
       for (const it of res.filter(x => x.href && x.title)) {
-        const key = it.title.replace(/\s/g, '')
-        if (seenUrl.has(it.href) || seenTitle.has(key)) continue
-        seenUrl.add(it.href); seenTitle.add(key)
+        const _ty2 = inferType(it.title)
+        if (isDup(it.href, it.title, _ty2, it.date)) continue
+        remember(it.href, it.title, _ty2, it.date)
         found.push({
           id: 'auto-' + hash(it.href),
           date: it.date,
@@ -212,11 +232,53 @@ async function main() {
   console.log(runLog.join('\n'))
   console.log(`新增 ${found.length} 条，合并后 ${merged.length} 条`)
 
-  if (!DRY && found.length) fs.writeFileSync(DATA, JSON.stringify(merged, null, 2) + '\n', 'utf8')
+  // ---- 状态联动：废标/终止 ↔ 招标（同名项目）----
+  // 2026-12-21 新增：废标后重新招标时，旧招标自动置「已废标」，新招标备注「重新招标」。
+  let statusChanged = 0
+  {
+    const byName = new Map()
+    for (const t of merged) {
+      const k = normTitle(t.title)
+      if (!k) continue
+      if (!byName.has(k)) byName.set(k, [])
+      byName.get(k).push(t)
+    }
+    for (const arr of byName.values()) {
+      const terms = arr.filter(x => x.type === '终止').sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+      if (!terms.length) continue
+      for (const t of arr) {
+        if (t.type !== '招标') continue
+        const later = terms.filter(x => (x.date || '') >= (t.date || ''))
+        if (!later.length) continue
+        if (!/^已废标/.test(t.status || '')) {
+          t.status = '已废标（' + later[0].date + '）'
+          statusChanged++
+        }
+      }
+      for (const term of terms) {
+        const prev = arr.filter(x => x.type === '招标' && (x.date || '') < (term.date || ''))
+        const next = arr.filter(x => x.type === '招标' && (x.date || '') > (term.date || ''))
+        if (!next.length) continue
+        if (!/重新招标|二次/.test(term.status || '')) {
+          term.status = '已废标；已重新招标（' + next[0].date + '）'
+          statusChanged++
+        }
+        for (const nx of next) {
+          if (!/重新招标/.test(nx.note || '')) {
+            nx.note = (nx.note ? nx.note + '；' : '') + '废标后重新招标（首次招标 ' + (prev[0] ? prev[0].date : term.date) + '）'
+            statusChanged++
+          }
+        }
+      }
+    }
+  }
+  if (statusChanged) console.log(`状态联动：${statusChanged} 处`)
 
-  // 近期节点：状态含开标/到期/临近，且日期在 60 天内
+  if (!DRY && (found.length || statusChanged)) fs.writeFileSync(DATA, JSON.stringify(merged, null, 2) + '\n', 'utf8')
+
+  // 近期节点：状态含开标/到期/临近，且日期在 60 天内（从 merged 取，含本次新增）
   const horizon = Date.now() + 60 * 864e5
-  const upcoming = existing
+  const upcoming = merged
     .filter(t => /开标|到期|临近|截止|履约/.test(t.status || ''))
     .filter(t => {
       const m = (t.status + ' ' + t.note).match(/20\d{2}-\d{2}-\d{2}/g)
