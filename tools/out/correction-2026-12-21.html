@@ -1,0 +1,47 @@
+<div style="font-family:'Microsoft YaHei',sans-serif;max-width:760px;color:#1B2433">
+<h2 style="color:#1F3864;margin:0 0 4px">更正｜周口市第一人民医院能源托管项目已重新招标</h2>
+<div style="color:#6B7785;font-size:13px">2026-12-21　招投标日报更正版　（原 12-21 日报未含该重新招标信息）</div>
+
+<div style="background:#FFF6E5;border:1px solid #F0D9A8;border-radius:8px;padding:10px 12px;font-size:13px;margin:14px 0">
+<b>更正事项：</b>周口市第一人民医院能源托管服务管理项目 2026-12-14 废标后，已于 <b>2026-12-17 重新招标</b>；此前日报仍显示“废标”，未带出重招公告。现补录如下，系统去重逻辑已修复。
+</div>
+
+<h3 style="color:#1F3864;font-size:15px;margin:16px 0 6px">一、重新招标关键信息</h3>
+<table cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+<tr><td style="background:#EDF1F8;width:110px"><b>项目名称</b></td><td>周口市第一人民医院能源托管服务管理项目</td></tr>
+<tr><td style="background:#EDF1F8"><b>项目编号</b></td><td>淮财招标采购-2026-40</td></tr>
+<tr><td style="background:#EDF1F8"><b>采购人</b></td><td>周口市第一人民医院（周口市淮阳区文政路1号）</td></tr>
+<tr><td style="background:#EDF1F8"><b>代理机构</b></td><td>周口市公共资源交易中心（周口市政府采购中心）</td></tr>
+<tr><td style="background:#EDF1F8"><b>预算 / 最高限价</b></td><td><b>9,546,920 元（954.69 万元）</b></td></tr>
+<tr><td style="background:#EDF1F8"><b>合同期限</b></td><td>签订合同后 10 年</td></tr>
+<tr><td style="background:#EDF1F8"><b>重招公告</b></td><td>2026-12-17 16:26（河南省政府采购网）</td></tr>
+<tr><td style="background:#EDF1F8"><b>获取招标文件</b></td><td>2026-12-17 至 2026-12-24</td></tr>
+<tr><td style="background:#EDF1F8"><b>投标截止 / 开标</b></td><td><b>2027-01-07 10:00</b>（周口市公共资源交易中心）</td></tr>
+</table>
+<div style="font-size:12px;color:#6B7785;margin-top:6px">公告：<a href="https://zfcg.henan.gov.cn/henan/content?infoId=2062665&amp;channelCode=H770601" style="color:#2E5FA3">zfcg.henan.gov.cn/henan/content?infoId=2062665</a></div>
+
+<h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">二、来龙去脉</h3>
+<ul style="font-size:13px;line-height:1.9;padding-left:18px">
+<li><b>2026-11-19</b>：首次公开招标（预算 954.69 万元、10 年）。</li>
+<li><b>2026-12-10 10:00</b>：开标，6 家投标；初步评审阶段流标 —— <b>“符合专业条件的投标人或对招标文件作实质响应的投标人不足三家”</b>（评标报告原文）。</li>
+<li><b>2026-12-14</b>：发布废标（终止）公告。</li>
+<li><b>2026-12-17</b>：重新招标，项目编号、预算、10 年期限均不变，投标截止顺延至 <b>2027-01-07</b>。</li>
+</ul>
+
+<h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">三、为什么邮件还是废标信息（已定位并修复）</h3>
+<ul style="font-size:13px;line-height:1.9;padding-left:18px">
+<li><b>抓取没有漏</b>：12-17 公告实际上已进入抓取结果（调试日志 <code>pw-debug.json</code> 中有该条，infoId=2062665）。</li>
+<li><b>被去重误杀</b>：原文按「标题归一化 + 公告类型」去重。重新招标沿用了同一个项目名与“公开招标公告”标题，被判为与 11-19 首次招标重复，直接丢弃，没有入台账。</li>
+<li><b>结果</b>：台账里只剩 12-14 废标，日报“近 7 天公告 / 近期节点”仍显示废标与旧的开标节点。</li>
+<li><b>修复</b>：① 去重改为「URL 相同，或同名同类型且公告日期相差 ≤2 天」才算重复；② 新增“废标 ↔ 重新招标”状态联动，旧招标自动标“已废标”，重招标的记“重新招标”；③ 已补录 12-17 公告并把 11-19 两条旧记录状态更新。</li>
+</ul>
+
+<h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">四、当前状态</h3>
+<ul style="font-size:13px;line-height:1.9;padding-left:18px">
+<li>台账：62 条（新增 1 条：12-17 重新招标）。</li>
+<li>看板：<a href="https://liuyadong1.github.io/HeNan-Hospital/#/tenders" style="color:#2E5FA3">招投标看板</a> 已更新。</li>
+<li>明天（12-22）08:30 起的自动日报会正常带出该条；本次修复同时固化了“同名重新招标”的识别。</li>
+</ul>
+
+<p style="color:#8A95A3;font-size:12px;margin-top:16px">本邮件为对 2026-12-21 日报的更正补发，不替代正式日报。</p>
+</div>
