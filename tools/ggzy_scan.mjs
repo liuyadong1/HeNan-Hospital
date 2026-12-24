@@ -82,6 +82,29 @@ export async function scanGgzy({ days = 90, maxPages = 3, verbose = false } = {}
       if (pg * 20 >= total) break
     }
   }
+  // 泛词（方案编制/方案设计）全国口径上千条 → 只扫最近 10 天（按时间倒序，前 4 页），避免被总量截断
+  const BROAD = ['方案编制', '方案设计', '方案咨询', '方案征集']
+  const begin10 = new Date(Date.parse(today) - 10 * 864e5).toISOString().slice(0, 10)
+  for (const kw of BROAD) {
+    for (let pg = 1; pg <= 4; pg++) {
+      reqs++
+      const j = await postTradList({ SOURCE_TYPE: '1', DEAL_TIME: '05', TIMEBEGIN: begin10, TIMEEND: today, PAGENUMBER: String(pg), FINDTXT: kw })
+      if (!j || !j.data) break
+      pagesOk++
+      const recs = j.data.records || []
+      if (!recs.length) break
+      for (const x of recs) {
+        if (x.provinceText !== '河南省') continue
+        const title = (x.title || '').replace(/\s+/g, ' ').trim()
+        if (!mustHospital.test(title)) continue
+        // 泛词命中须再含能源相关词（排除「绩效方案咨询」之类无关项）
+        if (!/能源|节能|光伏|锅炉|空调|供热|供冷|电力|低碳|地源热泵|充电桩|综合能/.test(title)) continue
+        if (!all.has(x.id)) all.set(x.id, { ...x, kw })
+      }
+      if (recs.length < 20) break
+    }
+  }
+
   const items = []
   for (const x of all.values()) {
     const title = (x.title || '').replace(/\s+/g, ' ').trim()
