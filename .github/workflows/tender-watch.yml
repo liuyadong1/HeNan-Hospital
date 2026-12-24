@@ -45,6 +45,8 @@ jobs:
         run: node tools/tender_watch.mjs
 
       - name: 发送邮件日报（每天一封基线）
+        # 2026-12-24：邮件发送失败不再阻断后续「提交台账/构建/发布」；send_mail.js 自带 3 次重试
+        continue-on-error: true
         run: |
           if [ -z "$SMTP_HOST" ]; then
             echo "未配置 SMTP_HOST，跳过发信"

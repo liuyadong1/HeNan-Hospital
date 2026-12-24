@@ -13,12 +13,13 @@
     {
       "target": "ccgp",
       "query": "医院 合同能源管理",
-      "status": "",
+      "status": 500,
       "rows": 0,
       "kept": 0,
-      "err": "page.goto: Timeout 45000ms exceeded.\nCall log:\n\u001b[2m  - navigating to \"http://search.ccgp.gov.cn/bxsearch?searchtype=1&page_index=1&bidSort=0&pinMu=0&bidType=0&d",
+      "err": "",
       "title": "",
-      "htmlLen": 0
+      "htmlLen": 60,
+      "snippet": "Internal Server Error"
     },
     {
       "target": "ccgp",
@@ -68,7 +69,7 @@
       "jsonHits": 0,
       "kept": 0,
       "err": "",
-      "rows": 37
+      "rows": 28
     },
     {
       "target": "portal",
@@ -90,20 +91,20 @@
     },
     {
       "target": "portal",
+      "name": "濮阳市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": ""
+    },
+    {
+      "target": "portal",
       "name": "安阳市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 13
-    },
-    {
-      "target": "portal",
-      "name": "濮阳市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": ""
     },
     {
       "target": "portal",
@@ -116,11 +117,12 @@
     },
     {
       "target": "portal",
-      "name": "漯河市公共资源交易中心",
+      "name": "鹤壁市公共资源交易中心",
       "status": 200,
-      "jsonHits": 2,
-      "kept": 7,
-      "err": ""
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 14
     },
     {
       "target": "portal",
@@ -133,12 +135,11 @@
     },
     {
       "target": "portal",
-      "name": "鹤壁市公共资源交易中心",
+      "name": "漯河市公共资源交易中心",
       "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 14
+      "jsonHits": 1,
+      "kept": 7,
+      "err": ""
     },
     {
       "target": "portal",
@@ -187,21 +188,21 @@
     },
     {
       "target": "portal",
-      "name": "济源市公共资源交易中心",
-      "status": 200,
-      "jsonHits": 0,
-      "kept": 0,
-      "err": "",
-      "rows": 72
-    },
-    {
-      "target": "portal",
       "name": "平顶山市公共资源交易中心",
       "status": 200,
       "jsonHits": 0,
       "kept": 0,
       "err": "",
       "rows": 58
+    },
+    {
+      "target": "portal",
+      "name": "济源市公共资源交易中心",
+      "status": 200,
+      "jsonHits": 0,
+      "kept": 0,
+      "err": "",
+      "rows": 72
     },
     {
       "target": "portal",
@@ -217,7 +218,7 @@
       "name": "南阳市公共资源交易中心",
       "status": "200",
       "rows": 506,
-      "kept": 4,
+      "kept": 2,
       "err": ""
     },
     {
@@ -240,7 +241,7 @@
       "target": "sitelist",
       "name": "郑州市公共资源交易中心",
       "pages": 3,
-      "rows": 51,
+      "rows": 17,
       "kept": 0,
       "err": ""
     },
@@ -248,7 +249,7 @@
       "target": "sitelist",
       "name": "洛阳市公共资源交易中心",
       "pages": 1,
-      "rows": 11,
+      "rows": 12,
       "kept": 0,
       "err": ""
     },
@@ -475,22 +476,6 @@
       "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第二标段定标结果公示",
       "date": "2026-02-05",
       "buyer": "河南淯赐新能源有限公司",
-      "region": "南阳市",
-      "source": "南阳市公共资源交易中心（接口）"
-    },
-    {
-      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001004/20260130/40502c5b-01bf-4b56-9409-5958c6915e40.html",
-      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第二标段定标候选人公示",
-      "date": "2026-01-30",
-      "buyer": "",
-      "region": "南阳市",
-      "source": "南阳市公共资源交易中心（接口）"
-    },
-    {
-      "href": "https://ggzyjy.nanyang.gov.cn/jyxx/002001/002001004/20260130/369770a9-db85-4fd7-97c0-facebf415979.html",
-      "title": "南阳市中医院新院区地源热泵供热供冷系统建设项目第一标段定标候选人公示",
-      "date": "2026-01-30",
-      "buyer": "",
       "region": "南阳市",
       "source": "南阳市公共资源交易中心（接口）"
     }
