@@ -6,7 +6,7 @@ import path from 'node:path'
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'
 const MUST_HOSPITAL = /医院|卫生院|医疗中心|妇幼保健|疾病预防|卫生服务/
-const MUST_ENERGY = /托管|合同能源管理|能源费用|节能改造|能源审计|综合能源|地源热泵|能源站|光伏|低碳/
+const MUST_ENERGY = /托管|合同能源管理|能源费用|节能改造|能源审计|节能诊断|节能评估|能源评估|能源管理|综合能源|地源热泵|能源站|光伏|低碳|方案编制|方案设计|方案征询|方案征集|能源方案|节能方案/
 const CCGP_QUERIES = ['医院 能源托管', '医院 合同能源管理', '医院 能源费用托管', '医院 节能改造']
 
 // 县/区 → 市 映射（取自本项目的医院台账）
@@ -135,7 +135,11 @@ export async function runPlaywright() {
         '医院 合同能源管理', '医院 能源托管', '医院 能源费用托管', '医院 节能改造',
         '医院 能源审计', '医院 综合能源', '医院 地源热泵', '医院 锅炉改造',
         '医院 能源站', '医院 空调节能', '医院 供冷', '医院 节能服务',
-        '卫生院 节能', '妇幼保健院 能源', '医院 能源管理', '医院 绿色低碳'
+        '卫生院 节能', '妇幼保健院 能源', '医院 能源管理', '医院 绿色低碳',
+        // 2026-12-24 增补：单关键词（省网搜索按标题子串匹配，带“医院”前缀会漏）
+        '能源审计', '节能诊断', '节能评估', '能源评估', '合同能源管理', '能源托管',
+        '能源费用托管', '能源管理', '综合能源', '节能改造', '能源方案', '节能方案',
+        '方案编制', '方案设计', '方案征询', '方案征集'
       ]
       const linkSet = new Map()
       let searchTpl = null // 形如 /henan/search?ctk=xxx&q=__Q__
@@ -185,7 +189,7 @@ export async function runPlaywright() {
 
     // 结果行里已带「发布时间：YYYY-MM-DD」则直接用；缺失时才打开详情页
     const seen = new Set()
-    for (const c of candidates.slice(0, 24)) {
+    for (const c of candidates.slice(0, 90)) {
       if (seen.has(c.href)) continue
       seen.add(c.href)
       let date = normDate(c.row)

@@ -40,6 +40,29 @@
     "note": "废标后重新招标：项目编号 淮财招标采购-2026-40，预算 9,546,920 元；获取招标文件 2026-12-17 至 12-24；开标 2027-01-07 10:00；采购人 周口市第一人民医院（淮阳区文政路1号），代理 周口市公共资源交易中心；联系人 杨程 18939436855"
   },
   {
+    "id": "intent-2060287",
+    "date": "2026-12-14",
+    "type": "采购意向",
+    "title": "漯河市召陵区人民医院2027年1至2月政府采购意向",
+    "buyer": "漯河市召陵区人民医院",
+    "region": "漯河市",
+    "county": "召陵区",
+    "budget": "4,073.42 万元",
+    "term": "—",
+    "source": "河南省政府采购网（采购意向）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2060287&channelCode=H600107",
+    "tags": [
+      "自动抓取",
+      "待复核",
+      "采购意向",
+      "合同能源管理",
+      "能源费用托管",
+      "十年"
+    ],
+    "status": "待人工复核",
+    "note": "采购意向：漯河市召陵区人民医院能源托管项目——拟采用「能源费用托管型合同能源管理」，由中标人负责投资与实施；建设内容含节能技改、医院智慧管理平台、十年期能源经理服务及十年期投资内容维保；托管费用为电费；托管区域含东院区、西院区、翟庄社区卫生服务中心；期限十年；预算 4,073.42 万元；预计 2027 年 1 月采购（采购意向公开 2026-12-14）。"
+  },
+  {
     "id": "auto-egn6l",
     "date": "2026-12-14",
     "type": "终止",
@@ -191,6 +214,25 @@
       "自动抓取",
       "待复核"
     ],
+    "status": "已中标（2026-12-02）",
+    "note": ""
+  },
+  {
+    "id": "auto-jrkqru",
+    "date": "2026-10-30",
+    "type": "中标",
+    "title": "潢川县人民医院地源热泵（岩土储能）合同能源管理服务项目-中标公告",
+    "buyer": "潢川县人民医院",
+    "region": "信阳市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2037826&channelCode=D540202",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
     "status": "待人工复核",
     "note": ""
   },
@@ -215,6 +257,25 @@
     "note": "中标人：信阳豫东南万盛能源有限公司；县域EMC正确包装样本"
   },
   {
+    "id": "auto-oyj9pp",
+    "date": "2026-10-22",
+    "type": "中标",
+    "title": "河南省洛阳正骨医院（河南省骨科医院）东花坛院区能源管理项目-中标公告",
+    "buyer": "河南省洛阳正骨医院（河南省骨科医院）",
+    "region": "洛阳市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2033524&channelCode=H600102",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "auto-hi1t4h",
     "date": "2026-10-09",
     "type": "招标",
@@ -230,7 +291,26 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2026-10-30）",
+    "note": ""
+  },
+  {
+    "id": "auto-8xg4gd",
+    "date": "2026-09-30",
+    "type": "招标",
+    "title": "河南省洛阳正骨医院（河南省骨科医院）东花坛院区能源管理项目-公开招标公告",
+    "buyer": "河南省洛阳正骨医院（河南省骨科医院）",
+    "region": "洛阳市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2024406&channelCode=H600101",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "已中标（2026-10-22）",
     "note": ""
   },
   {
@@ -537,7 +617,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2025-05-08）",
     "note": ""
   },
   {
@@ -633,7 +713,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2024-12-03）",
     "note": ""
   },
   {
@@ -709,6 +789,25 @@
       "自动抓取",
       "待复核"
     ],
+    "status": "已中标（2024-07-30）",
+    "note": ""
+  },
+  {
+    "id": "auto-hqkawt",
+    "date": "2024-06-28",
+    "type": "中标",
+    "title": "夏邑县人民医院能源管理服务项目-中标公告",
+    "buyer": "河南省昱耀恺项目管理有限公司",
+    "region": "商丘市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1615074&channelCode=D550402",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
     "status": "待人工复核",
     "note": ""
   },
@@ -729,6 +828,25 @@
       "待复核"
     ],
     "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-x5q32l",
+    "date": "2024-06-07",
+    "type": "招标",
+    "title": "夏邑县人民医院能源管理服务项目-公开招标公告",
+    "buyer": "河南省昱耀恺项目管理有限公司",
+    "region": "商丘市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1602419&channelCode=D550401",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "已中标（2024-06-28）",
     "note": ""
   },
   {
@@ -823,7 +941,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2024-05-08）",
     "note": ""
   },
   {
@@ -900,7 +1018,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2023-12-18）",
     "note": ""
   },
   {
@@ -999,6 +1117,63 @@
     "note": ""
   },
   {
+    "id": "auto-tqg8yc",
+    "date": "2022-10-19",
+    "type": "招标",
+    "title": "开封市第五人民医院地源热泵空调维保项目二次竞争性磋商公告",
+    "buyer": "河南华明工程造价咨询有限公司",
+    "region": "开封市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1279449&channelCode=H620104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-pn9xav",
+    "date": "2022-10-19",
+    "type": "终止",
+    "title": "开封市第五人民医院地源热泵空调维保项目流标公告",
+    "buyer": "河南华明工程造价咨询有限公司",
+    "region": "开封市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1279075&channelCode=H620104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-8txbg8",
+    "date": "2022-10-11",
+    "type": "招标",
+    "title": "开封市第五人民医院地源热泵空调维保项目竞争性磋商公告",
+    "buyer": "河南华明工程造价咨询有限公司",
+    "region": "开封市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1271951&channelCode=H620104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "auto-wh1n6n",
     "date": "2022-05-13",
     "type": "中标",
@@ -1067,6 +1242,82 @@
     "term": "—",
     "source": "河南省政府采购网（浏览器）",
     "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1078576&channelCode=H770604",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "已中标（2022-05-13）",
+    "note": ""
+  },
+  {
+    "id": "auto-k1m617",
+    "date": "2021-11-12",
+    "type": "其他",
+    "title": "新乡医学院第三附属医院地源热泵设施增加设备项目单一来源采购结果公示",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=980000&channelCode=H600104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-lqegdr",
+    "date": "2021-11-11",
+    "type": "其他",
+    "title": "关于新乡医学院第三附属医院地源热泵设施增加设备项目单一来源采购的澄清",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=978928&channelCode=H600104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-r491wf",
+    "date": "2021-11-08",
+    "type": "招标",
+    "title": "新乡医学院第三附属医院地源热泵设施增加设备项目单一来源采购公告",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=974070&channelCode=H600104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-wewjgs",
+    "date": "2021-10-29",
+    "type": "其他",
+    "title": "新乡医学院第三附属医院地源热泵设施增加设备项目单一来源采购公示",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=966044&channelCode=H680204",
     "tags": [
       "自动抓取",
       "待复核"
@@ -1147,7 +1398,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2020-12-07）",
     "note": ""
   },
   {
@@ -1181,6 +1432,101 @@
     "term": "—",
     "source": "河南省政府采购网（浏览器）",
     "url": "https://zfcg.henan.gov.cn/henan/content?infoId=617344&channelCode=D760507",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-6dt21i",
+    "date": "2019-02-19",
+    "type": "其他",
+    "title": "开封市儿童医院中央空调采购、安装及维保项目方案征询公告",
+    "buyer": "河南兴建建设管理有限公司",
+    "region": "开封市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1550486065585684&channelCode=H620104",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-5t2fmw",
+    "date": "2017-04-27",
+    "type": "中标",
+    "title": "新乡医学院第一附属医院地源热泵合同能源管理项目中标结果公示",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1493166552415558&channelCode=H600102",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-l6dgev",
+    "date": "2017-04-07",
+    "type": "其他",
+    "title": "新乡医学院第一附属医院地源热泵合同能源管理项目延期开标公告",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1491043546325177&channelCode=H600103",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-w14fbp",
+    "date": "2017-03-16",
+    "type": "招标",
+    "title": "新乡医学院第一附属医院地源热泵合同能源管理项目招标公告",
+    "buyer": "河南省机电设备招标股份有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1489569093237073&channelCode=H600101",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "已中标（2017-04-27）",
+    "note": ""
+  },
+  {
+    "id": "auto-og2eqv",
+    "date": "2017-02-08",
+    "type": "其他",
+    "title": "新乡市红旗区人民医院地源热泵合同能源管理项目(二次)结果公示",
+    "buyer": "福建恒信工程咨询有限公司",
+    "region": "新乡市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=1486462907735507&channelCode=H680202",
     "tags": [
       "自动抓取",
       "待复核"

@@ -17,7 +17,7 @@ const CITY_NAMES = ['郑州', '开封', '洛阳', '平顶山', '安阳', '鹤壁
   '许昌', '漯河', '三门峡', '南阳', '商丘', '信阳', '周口', '驻马店', '济源']
 
 const MUST_HOSPITAL = /医院|卫生院|医疗中心|妇幼保健|疾病预防|卫生服务/
-const MUST_ENERGY = /托管|合同能源管理|能源费用|节能改造|能源审计|综合能源|地源热泵|能源站|光伏|低碳/
+const MUST_ENERGY = /托管|合同能源管理|能源费用|节能改造|能源审计|节能诊断|节能评估|能源评估|能源管理|综合能源|地源热泵|能源站|光伏|低碳|方案编制|方案设计|方案征询|方案征集|能源方案|节能方案/
 
 // 人工复核入口（邮件里直接给可点链接）
 const CHECK_LINKS = [
@@ -228,6 +228,27 @@ async function main() {
     }
   }
 
+  // ---------- 采购意向（合同能源管理采购计划）内容扫描 ----------
+  // 2026-12-24 新增：标题只写「XX医院2027年X月政府采购意向」，不含能源关键词；按列表翻页 + 读正文匹配。
+  // 轻量 HTTP，不走浏览器，约 1—2 分钟（30 天窗口）。
+  try {
+    const { scanIntents } = await import('./intent_scan.mjs')
+    const { items: intentItems, stats: is } = await scanIntents({ days: 30, verbose: false })
+    let kept = 0
+    for (const raw of intentItems) {
+      const it = { ...raw, href: raw.url }
+      if (!it.href || !it.title) continue
+      const _tyi = '采购意向'
+      if (isDup(it.href, it.title, _tyi, it.date)) continue
+      remember(it.href, it.title, _tyi, it.date)
+      found.push(it)
+      kept++
+    }
+    runLog.push(`采购意向扫描（省网 channelCode=9102，近30天）→ 列表 ${is.pages} 页 / ${is.total} 条，医院 ${is.hospital} 条，读正文 ${is.checked}（失败 ${is.err}），命中 ${is.hits}，入库 ${kept}`)
+  } catch (e) {
+    runLog.push('采购意向扫描异常：' + e.message.slice(0, 160))
+  }
+
   const merged = [...found, ...existing].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 300)
   console.log(runLog.join('\n'))
   console.log(`新增 ${found.length} 条，合并后 ${merged.length} 条`)
@@ -242,6 +263,21 @@ async function main() {
       if (!k) continue
       if (!byName.has(k)) byName.set(k, [])
       byName.get(k).push(t)
+    }
+    // 2026-12-24：招标 → 中标/合同 联动（已定标的不再算「进行中」）
+    for (const arr of byName.values()) {
+      const wins = arr.filter(x => x.type === '中标' || x.type === '合同').sort((a, b) => (a.date || '').localeCompare(b.date || ''))
+      if (!wins.length) continue
+      for (const t of arr) {
+        if (t.type !== '招标') continue
+        const later = wins.filter(x => (x.date || '') > (t.date || ''))
+        if (!later.length) continue
+        if (/已废标|已终止|已流标/.test(t.status || '')) continue
+        if (!/已中标|已成交|已定标|已签|履约/.test(t.status || '')) {
+          t.status = later[0].type === '合同' ? '已签合同（' + later[0].date + '）' : '已中标（' + later[0].date + '）'
+          statusChanged++
+        }
+      }
     }
     for (const arr of byName.values()) {
       const terms = arr.filter(x => x.type === '终止').sort((a, b) => (a.date || '').localeCompare(b.date || ''))
@@ -296,6 +332,12 @@ async function main() {
     .filter(t => t.date && t.date >= since7)
     .sort((a, b) => (a.date < b.date ? 1 : -1))
     .slice(0, 10)
+  // 2026-12-24：采购计划（采购意向）/ 能源审计 / 方案 —— 近 60 天独立成块，便于查看
+  const since60 = new Date(Date.now() + 8 * 3600e3 - 59 * 864e5).toISOString().slice(0, 10)
+  const planAudit = merged
+    .filter(t => t.date && t.date >= since60 && (t.type === '采购意向' || /审计|方案|征询|诊断/.test(t.title || '')))
+    .sort((a, b) => (a.date < b.date ? 1 : -1))
+    .slice(0, 10)
 
   const txt = [
     `河南医院能源托管 · 招投标日报 ${today}`,
@@ -308,6 +350,11 @@ async function main() {
     ...(recent7.length
       ? recent7.map(t => `  · ${t.date} [${t.type}] ${t.title}\n    ${t.url}`)
       : ['  · 近7天无公告']),
+    '',
+    '【采购计划 / 能源审计 / 方案（近60天）】',
+    ...(planAudit.length
+      ? planAudit.map(t => `  · ${t.date} [${t.type}] ${t.title}\n    ${t.url}`)
+      : ['  · 近60天未命中（采购意向按正文关键词扫描）']),
     '',
     '【今日人工复核清单】',
     ...CHECK_LINKS.map(([n, u]) => `  · ${n}\n    ${u}`),
@@ -342,6 +389,15 @@ async function main() {
           <td><a href="${t.url}" style="color:#2E5FA3">${t.title}</a></td></tr>`).join('')}
       </table>`
       : `<div style="color:#6B7785;font-size:13px">近 7 天无公告。</div>`}
+
+  <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">二·补、采购计划 / 能源审计 / 方案（近 60 天）</h3>
+  ${planAudit.length
+      ? `<table cellpadding="7" cellspacing="0" style="border-collapse:collapse;width:100%;font-size:13px">
+        <tr style="background:#EDF1F8;color:#1F3864"><th align="left">日期</th><th align="left">类型</th><th align="left">标题</th></tr>
+        ${planAudit.map(t => `<tr style="border-bottom:1px solid #EEF1F5"><td>${t.date}</td><td>${t.type}</td>
+          <td><a href="${t.url}" style="color:#2E5FA3">${t.title}</a></td></tr>`).join('')}
+      </table>`
+      : `<div style="color:#6B7785;font-size:13px">近 60 天未命中采购意向/能源审计/方案类公告（采购意向按正文关键词扫描）。</div>`}
 
   <h3 style="color:#1F3864;font-size:15px;margin:18px 0 6px">三、人工复核入口（已预填关键词）</h3>
   <ul style="font-size:13px;line-height:1.9;padding-left:18px">
