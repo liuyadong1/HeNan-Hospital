@@ -249,6 +249,25 @@ async function main() {
     runLog.push('采购意向扫描异常：' + e.message.slice(0, 160))
   }
 
+  // ---------- 全国公共资源交易平台定向扫描（覆盖 18 地市交易中心：能源审计 / 方案 / 合同能源管理） ----------
+  // 2026-12-24 新增：有的地市（平顶山、焦作等）只在本地交易中心发「能源审计/方案编制」公告，省网标题搜不到。
+  try {
+    const { scanGgzy } = await import('./ggzy_scan.mjs')
+    const { items: ggItems, stats: gs } = await scanGgzy({ days: 90, maxPages: 3 })
+    let kept = 0
+    for (const raw of ggItems) {
+      const it = { ...raw, href: raw.url }
+      if (!it.href || !it.title || !it.date) continue
+      if (isDup(it.href, it.title, it.type, it.date)) continue
+      remember(it.href, it.title, it.type, it.date)
+      found.push(it)
+      kept++
+    }
+    runLog.push(`全国公共资源交易平台定向扫描（近90天，18地市）→ 请求 ${gs.reqs} 次，河南医院命中 ${gs.hits}，入库 ${kept}`)
+  } catch (e) {
+    runLog.push('全国公共资源交易平台扫描异常：' + e.message.slice(0, 160))
+  }
+
   const merged = [...found, ...existing].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 300)
   console.log(runLog.join('\n'))
   console.log(`新增 ${found.length} 条，合并后 ${merged.length} 条`)
