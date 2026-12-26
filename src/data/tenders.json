@@ -1,6 +1,6 @@
 [
   {
-    "id": "ggzy-00411ce25efa780540d0a91d5234489b1746",
+    "id": "auto-i3k4xi",
     "date": "2026-12-25",
     "type": "招标",
     "title": "宁陵县中医院合同能源管理服务项目招标公告",
@@ -9,16 +9,14 @@
     "county": "",
     "budget": "—",
     "term": "—",
-    "source": "全国公共资源交易平台（覆盖河南18地市）",
-    "url": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0201/20261225/00411ce25efa780540d0a91d5234489b1746.html",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2067523&channelCode=D590101",
     "tags": [
       "自动抓取",
-      "待复核",
-      "全国平台"
+      "待复核"
     ],
     "status": "待人工复核",
-    "note": "全国公共资源交易平台 · 采购/资审公告 · 命中词「合同能源管理」",
-    "href": "https://www.ggzy.gov.cn/information/deal/html/a/410000/0201/20261225/00411ce25efa780540d0a91d5234489b1746.html"
+    "note": ""
   },
   {
     "id": "auto-eqnspe",
@@ -1358,6 +1356,44 @@
     "term": "—",
     "source": "河南省政府采购网（浏览器）",
     "url": "https://zfcg.henan.gov.cn/henan/content?infoId=792342&channelCode=D760301",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-s6e94f",
+    "date": "2021-01-04",
+    "type": "其他",
+    "title": "Y2020GZ180鄢陵县妇幼保健院新区分院地源热泵空调系统工程（不见面开标）-评标公示",
+    "buyer": "鄢陵县妇幼保健院",
+    "region": "许昌市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "许昌市公共资源交易中心（接口）",
+    "url": "https://ggzy.xuchang.gov.cn/jyxx/002001/002001004/20210104/acbedaa1-c369-4629-baf6-5d848869108e.html",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
+    "id": "auto-mh8zvz",
+    "date": "2020-12-10",
+    "type": "招标",
+    "title": "Y2020GZ180鄢陵县妇幼保健院新区分院地源热泵空调系统工程（不见面开标）-招标公告",
+    "buyer": "鄢陵县妇幼保健院",
+    "region": "许昌市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "许昌市公共资源交易中心（接口）",
+    "url": "https://ggzy.xuchang.gov.cn/jyxx/002001/002001002/20201210/84985cc9-4184-4696-a96a-6d25ab8eef4a.html",
     "tags": [
       "自动抓取",
       "待复核"
