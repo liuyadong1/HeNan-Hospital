@@ -1,5 +1,24 @@
 [
   {
+    "id": "auto-y3qtiu",
+    "date": "2026-12-29",
+    "type": "中标",
+    "title": "河南省人民医院能源托管服务采购项目-中标公告",
+    "buyer": "河南省人民医院",
+    "region": "河南省",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2068891&channelCode=H600102",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "auto-i3k4xi",
     "date": "2026-12-25",
     "type": "招标",
@@ -116,7 +135,7 @@
       "自动抓取",
       "待复核"
     ],
-    "status": "待人工复核",
+    "status": "已中标（2026-12-29）",
     "note": ""
   },
   {
