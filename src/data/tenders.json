@@ -1,5 +1,24 @@
 [
   {
+    "id": "auto-jadmaj",
+    "date": "2026-12-30",
+    "type": "其他",
+    "title": "周口市中医院能源费用托管服务项目",
+    "buyer": "周口市中医院",
+    "region": "周口市",
+    "county": "",
+    "budget": "—",
+    "term": "—",
+    "source": "河南省政府采购网（浏览器）",
+    "url": "https://zfcg.henan.gov.cn/henan/content?infoId=2069924&channelCode=H771401",
+    "tags": [
+      "自动抓取",
+      "待复核"
+    ],
+    "status": "待人工复核",
+    "note": ""
+  },
+  {
     "id": "auto-y3qtiu",
     "date": "2026-12-29",
     "type": "中标",
